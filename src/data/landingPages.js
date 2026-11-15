@@ -383,7 +383,7 @@ export const LANDING_PAGES = {
     },
     references: {
       title: "Eigene Projekte",
-      subtitle: "Drei eigene App-Entwicklungen aus meinem Portfolio, keine Kundenprojekte.",
+      subtitle: "Zwei eigene App-Entwicklungen aus meinem Portfolio, keine Kundenprojekte.",
       link: "Alle Projekte ansehen",
       showApps: true,
     },

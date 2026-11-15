@@ -2,19 +2,17 @@ const EXT = "webp";
 
 export const projects = [
   {
-    id: "driveconnect",
-    titleKey: "projects.driveconnect.title",
-    descriptionKey: "projects.driveconnect.description",
-    noteKey: "projects.driveconnect.note",
-    tags: ["SwiftUI", "Firebase", "Vehicle Data", "UX"],
-    storeUrl: "", // TODO: add App Store URL
-    screenshots: [
-      `/screenshots/DC/DC1.${EXT}`,
-      `/screenshots/DC/DC2.${EXT}`,
-      `/screenshots/DC/DC3.${EXT}`,
-      `/screenshots/DC/DC4.${EXT}`,
-      `/screenshots/DC/DC5.${EXT}`,
-    ],
+    id: "mbplaner",
+    titleKey: "projects.mbplaner.title",
+    descriptionKey: "projects.mbplaner.description",
+    tags: ["React", "TypeScript", "Terminbuchung", "SaaS"],
+    link: "https://mbplaner.vercel.app",
+    aspectRatio: "8 / 5",
+    // No screenshots taken yet — shows a live preview instead, same as the
+    // client projects in clientProjects.js. mbplaner.vercel.app sends no
+    // X-Frame-Options/CSP frame-ancestors restriction (checked via curl), so
+    // framing it from here works.
+    embedPreview: true,
   },
   {
     id: "rechno",
@@ -73,10 +71,18 @@ export const projects = [
       `/screenshots/MBTimer/MBTimer3.${EXT}`,
     ],
   },
+  {
+    id: "kardivo",
+    titleKey: "projects.kardivo.title",
+    descriptionKey: "projects.kardivo.description",
+    noteKey: "projects.kardivo.note",
+    badge: "Bald verfügbar",
+    comingSoon: true,
+  },
 ];
 
 // Homepage shows all own projects, including browser-based web apps like
 // 3DRaum and MBTimer. The /app-entwicklung-kaufbeuren landingpage is
 // iOS-specific — it must keep showing only the native apps.
-const WEB_ONLY_IDS = ["3draum", "mbtimer"];
+const WEB_ONLY_IDS = ["3draum", "mbtimer", "mbplaner", "kardivo"];
 export const iosApps = projects.filter((p) => !WEB_ONLY_IDS.includes(p.id));

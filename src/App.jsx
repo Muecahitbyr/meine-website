@@ -108,12 +108,12 @@ function HomePage({ skipEntranceAnimation, resolvedComponents }) {
         subtitle={t("sections.apps.subtitle")}
         sx={{ background: "linear-gradient(180deg, #F4F7F7 0%, rgba(247,249,249,0) 100%)" }}
       >
-        {/* DriveConnect, Rechno and Tano are my own apps, not client work,
-            said plainly here so the section isn't mistaken for client
-            references (it used to be titled/subtitled that way). The grid
-            below also includes client website projects (HOMEPAGE_PROJECTS),
-            each tagged "Kundenprojekt" on its own card, so this sentence
-            only needs to cover the named own apps. */}
+        {/* The own apps (projects.js) are not client work, said plainly
+            here so the section isn't mistaken for client references (it
+            used to be titled/subtitled that way). The grid below also
+            includes client website projects (HOMEPAGE_PROJECTS), each
+            tagged "Kundenprojekt" on its own card, so this sentence only
+            needs to cover the named own apps. */}
         <Typography
           color="text.secondary"
           sx={{ mb: { xs: 3, md: 4 }, maxWidth: 760, fontSize: { xs: 14, md: 15 }, lineHeight: 1.65 }}

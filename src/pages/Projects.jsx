@@ -20,15 +20,15 @@ const WASH = {
 const HERO = {
   overline: "Projekte",
   title: "Meine Projekte und Software-Eigenentwicklungen",
-  lead: "Fünf eigenständig entwickelte Anwendungen zeigen, wie ich von der ersten Idee bis zur fertigen Software arbeite, als Eigenentwicklungen, nicht als Kundenaufträge. Drei native iOS-Apps und zwei browserbasierte Webanwendungen, beide mit echter Live-Demo.",
-  chips: ["SwiftUI", "React", "TypeScript", "Firebase", "Three.js"],
+  lead: "Sechs eigenständig entwickelte Anwendungen zeigen, wie ich von der ersten Idee bis zur fertigen Software arbeite, als Eigenentwicklungen, nicht als Kundenaufträge. Zwei native iOS-Apps und drei browserbasierte Webanwendungen mit echter Live-Demo, dazu ein weiteres Projekt in Entwicklung.",
+  chips: ["SwiftUI", "React", "TypeScript", "Three.js"],
   primaryCta: "Projekt anfragen",
   secondaryCta: "Zum Kontakt",
 };
 
 // Content grounded in what the apps' own interfaces visibly show (real,
-// labelled screens — login, OBD2 setup, invoice form, game grid, etc.), not
-// in unverifiable backend behaviour: every bullet describes a screen or
+// labelled screens — login, invoice form, game grid, etc.), not in
+// unverifiable backend behaviour: every bullet describes a screen or
 // action the app actually presents, never a claim about the underlying
 // logic always succeeding. No invented features, user numbers, ratings or
 // release claims. Sample data visible in some screenshots (e.g. example
@@ -36,18 +36,25 @@ const HERO = {
 // it were real activity. 3DRaum's entries additionally draw on direct,
 // hands-on testing of the live demo from an earlier session, not just
 // screenshots. MBTimer's entries likewise draw on hands-on testing of its
-// live demo (role selection, dashboard, kiosk).
+// live demo (role selection, dashboard, kiosk). MBPlaner's entry is sourced
+// differently, see the comment above it.
 const PROJECT_DETAILS = {
-  driveconnect: {
-    kind: "iOS-App",
+  // Features drawn from MBPlaner's own live code (page and component names
+  // visible in its deployed JS bundle: Buchungsseite, Dienstplanung,
+  // Mitarbeiterverwaltung, Kundenverwaltung, Erinnerungen, Rollenkonzept),
+  // not from hands-on testing like the others below. No feature claimed
+  // here that the bundle doesn't itself name.
+  mbplaner: {
+    kind: "Webanwendung",
     problem:
-      "Wer sein Auto fährt, hat selten eine einfache Möglichkeit, eigene Fahrleistungen wie Beschleunigungszeiten nachzuvollziehen oder sich mit anderen zu vergleichen. DriveConnect verbindet sich dafür direkt mit einem OBD2-Adapter im Fahrzeug und macht Live-Fahrzeugdaten in einer übersichtlichen App nutzbar.",
+      "Termine für Kunden per Telefon oder Zuruf zu koordinieren kostet Zeit und führt leicht zu Doppelbuchungen. MBPlaner bildet Terminbuchung, Kalender und Dienstplanung für Friseure, Praxen und kleine Unternehmen in einer webbasierten Anwendung ab.",
     features: [
-      "Verbindung zu OBD2-Bluetooth-Adaptern (BLE) für Live-Fahrzeugdaten",
-      "Messungen für 0–100 km/h, 100–200 km/h und Höchstgeschwindigkeit",
-      "Ranglisten zum Vergleich von Beschleunigungszeiten verschiedener Fahrzeuge",
-      "Nutzerprofil und Kontoverwaltung",
-      "Feedback-Bereich für Rückmeldungen und Feature-Wünsche",
+      "Online-Buchungsseite für Kundentermine",
+      "Kalenderübersicht für Termine und Verfügbarkeiten",
+      "Dienstplanung und Mitarbeiterverwaltung",
+      "Kundenverwaltung mit Kundenportal und Kundennotizen",
+      "Erinnerungen und Benachrichtigungen per E-Mail",
+      "Rollenkonzept für unterschiedliche Zugriffsrechte",
     ],
   },
   rechno: {
@@ -180,6 +187,50 @@ function ClientProjectCard({ project }) {
             Website ansehen
           </Button>
         </Box>
+      </Paper>
+    </Reveal>
+  );
+}
+
+function ComingSoonCard({ project }) {
+  const { t } = useTranslation("common");
+
+  return (
+    <Reveal>
+      <Paper
+        sx={(th) => ({
+          p: { xs: 3, md: 4 },
+          borderRadius: "16px",
+          border: `1px solid ${th.palette.divider}`,
+          boxShadow: "0 2px 8px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04)",
+        })}
+      >
+        <Chip
+          label={project.badge}
+          size="small"
+          sx={(th) => ({
+            height: 24,
+            fontSize: 12,
+            fontWeight: 700,
+            borderRadius: "6px",
+            backgroundColor: alpha(th.palette.primary.main, 0.1),
+            color: "primary.textAccessible",
+          })}
+        />
+
+        <Typography
+          variant="h3"
+          sx={{ mt: 1.5, fontSize: { xs: 22, md: 26 }, letterSpacing: -0.4 }}
+        >
+          {t(project.titleKey)}
+        </Typography>
+
+        <Typography
+          color="text.secondary"
+          sx={{ mt: 1.5, fontSize: { xs: 14.5, md: 15.5 }, lineHeight: 1.7 }}
+        >
+          {t(project.descriptionKey)}
+        </Typography>
       </Paper>
     </Reveal>
   );
@@ -334,9 +385,13 @@ export default function Projects({ skipEntranceAnimation = false }) {
         sx={{ background: WASH.teal }}
       >
         <Box sx={{ display: "grid", gap: { xs: 3, md: 4 } }}>
-          {projects.map((project, idx) => (
-            <ProjectShowcase key={project.id} project={project} idx={idx} />
-          ))}
+          {projects.map((project, idx) =>
+            project.comingSoon ? (
+              <ComingSoonCard key={project.id} project={project} />
+            ) : (
+              <ProjectShowcase key={project.id} project={project} idx={idx} />
+            ),
+          )}
         </Box>
       </Section>
 

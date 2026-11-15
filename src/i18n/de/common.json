@@ -50,7 +50,7 @@
     "apps": {
       "title": "Eigene Projekte & Lösungen",
       "subtitle": "Einblicke in meine eigenen App-Entwicklungen und digitalen Lösungen.",
-      "ownNote": "DriveConnect, Rechno, Tano, 3DRaum und MBTimer sind eigene Entwicklungen, keine Kundenprojekte.",
+      "ownNote": "Rechno, Tano, 3DRaum, MBTimer, MBPlaner und Kardivo sind eigene Entwicklungen, keine Kundenprojekte.",
       "devLink": "Mehr über App-Entwicklung in Kaufbeuren",
       "projectsLink": "Alle Projekte im Detail ansehen"
     },
@@ -129,10 +129,14 @@
   },
 
   "projects": {
-    "driveconnect": {
-      "title": "DriveConnect",
-      "description": "Personalisierte iOS-App zur Analyse und Darstellung von Fahrzeugdaten.",
-      "note": "(Eigenentwicklung)"
+    "mbplaner": {
+      "title": "MBPlaner",
+      "description": "Online-Terminbuchung, Kalender und Dienstplan für Friseure, Praxen und kleine Unternehmen."
+    },
+    "kardivo": {
+      "title": "Kardivo",
+      "description": "Digitale Visitenkarte als Website und App, aktuell in Entwicklung.",
+      "note": "Bald verfügbar"
     },
     "rechno": {
       "title": "Rechno",
@@ -165,7 +169,7 @@
   },
 
   "screenshots": {
-    "placeholder": "iOS Screenshot (Platzhalter)",
+    "placeholder": "Vorschau folgt",
     "openAria": "{{title}} Screenshots öffnen",
     "previewAlt": "{{title}} Screenshot Vorschau",
     "dialogClose": "Schließen",
