@@ -7,12 +7,13 @@ export const projects = [
     descriptionKey: "projects.mbplaner.description",
     tags: ["React", "TypeScript", "Terminbuchung", "SaaS"],
     link: "https://mbplaner.vercel.app",
-    aspectRatio: "8 / 5",
-    // No screenshots taken yet — shows a live preview instead, same as the
-    // client projects in clientProjects.js. mbplaner.vercel.app sends no
-    // X-Frame-Options/CSP frame-ancestors restriction (checked via curl), so
-    // framing it from here works.
-    embedPreview: true,
+    aspectRatio: "16 / 10",
+    icon: "/websites/mbplaner-icon.svg",
+    // Shows a static browser-chrome + logo panel (WebsitePreviewPanel)
+    // instead of a live iframe — mbplaner.vercel.app has its own
+    // cookie-consent banner, which a cross-origin iframe can't be styled
+    // or cropped to hide.
+    websitePreview: true,
   },
   {
     id: "rechno",
@@ -26,21 +27,6 @@ export const projects = [
       `/screenshots/Rechno/Rechno2.${EXT}`,
       `/screenshots/Rechno/Rechno3.${EXT}`,
       `/screenshots/Rechno/Rechno4.${EXT}`,
-    ],
-  },
-  {
-    id: "tano",
-    titleKey: "projects.tano.title",
-    descriptionKey: "projects.tano.description",
-    noteKey: "projects.tano.note",
-    tags: ["SwiftUI", "Mini-Games", "Quiz", "Ranking"],
-    storeUrl: "", // TODO: add App Store URL
-    screenshots: [
-      `/screenshots/Tano/Tano1.${EXT}`,
-      `/screenshots/Tano/Tano2.${EXT}`,
-      `/screenshots/Tano/Tano3.${EXT}`,
-      `/screenshots/Tano/Tano4.${EXT}`,
-      `/screenshots/Tano/Tano5.${EXT}`,
     ],
   },
   {
@@ -76,10 +62,47 @@ export const projects = [
     titleKey: "projects.kardivo.title",
     descriptionKey: "projects.kardivo.description",
     noteKey: "projects.kardivo.note",
-    badge: "Bald verfügbar",
     comingSoon: true,
   },
 ];
+
+// Earlier own projects — kept out of the homepage grid (which only shows
+// the current lineup above) but still shown in full on /projekte.
+export const archivedProjects = [
+  {
+    id: "driveconnect",
+    titleKey: "projects.driveconnect.title",
+    descriptionKey: "projects.driveconnect.description",
+    noteKey: "projects.driveconnect.note",
+    tags: ["SwiftUI", "Firebase", "Vehicle Data", "UX"],
+    storeUrl: "", // TODO: add App Store URL
+    screenshots: [
+      `/screenshots/DC/DC1.${EXT}`,
+      `/screenshots/DC/DC2.${EXT}`,
+      `/screenshots/DC/DC3.${EXT}`,
+      `/screenshots/DC/DC4.${EXT}`,
+      `/screenshots/DC/DC5.${EXT}`,
+    ],
+  },
+  {
+    id: "tano",
+    titleKey: "projects.tano.title",
+    descriptionKey: "projects.tano.description",
+    noteKey: "projects.tano.note",
+    tags: ["SwiftUI", "Mini-Games", "Quiz", "Ranking"],
+    storeUrl: "", // TODO: add App Store URL
+    screenshots: [
+      `/screenshots/Tano/Tano1.${EXT}`,
+      `/screenshots/Tano/Tano2.${EXT}`,
+      `/screenshots/Tano/Tano3.${EXT}`,
+      `/screenshots/Tano/Tano4.${EXT}`,
+      `/screenshots/Tano/Tano5.${EXT}`,
+    ],
+  },
+];
+
+// /projekte shows the full portfolio: current lineup plus earlier projects.
+export const allProjects = [...projects, ...archivedProjects];
 
 // Homepage shows all own projects, including browser-based web apps like
 // 3DRaum and MBTimer. The /app-entwicklung-kaufbeuren landingpage is

@@ -10,9 +10,11 @@ export const clientProjects = [
       "Website für einen Kiosk in Kaufbeuren mit Hermes PaketShop und Lotto-Annahmestelle: Leistungen, Standort, Öffnungszeiten, Kontakt und eine Wunschliste für Produktwünsche.",
     badge: "Kundenprojekt",
     link: "https://snackpointkf.de",
-    // Renders a live iframe preview instead of a screenshot gallery — see
-    // Apps.jsx's ProjectCard3D. Works because snackpointkf.de's CSP
-    // explicitly allows framing from bayar-solutions.de (frame-ancestors).
-    embedPreview: true,
+    icon: "/websites/snackpoint-logo.webp",
+    // Shows a static browser-chrome + logo panel (WebsitePreviewPanel)
+    // rather than a live iframe of the real site — a cross-origin iframe
+    // can't be styled or cropped from here, so any cookie-consent banner
+    // the embedded site shows would render as-is, cramped, inside it.
+    websitePreview: true,
   },
 ];

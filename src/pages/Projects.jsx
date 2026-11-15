@@ -6,8 +6,10 @@ import { useTranslation } from "react-i18next";
 import Section from "../components/Sections.jsx";
 import Reveal from "../components/Reveal.jsx";
 import ScreenshotGallery from "../components/ScreenshotGallery.jsx";
+import WebsitePreviewPanel from "../components/WebsitePreviewPanel.jsx";
+import ComingSoonPreview from "../components/ComingSoonPreview.jsx";
 import { LandingHero, ClosingCta } from "./LandingPage.jsx";
-import { projects } from "../data/projects.js";
+import { allProjects } from "../data/projects.js";
 import { clientProjects } from "../data/clientProjects.js";
 
 const WASH = {
@@ -20,15 +22,15 @@ const WASH = {
 const HERO = {
   overline: "Projekte",
   title: "Meine Projekte und Software-Eigenentwicklungen",
-  lead: "Sechs eigenständig entwickelte Anwendungen zeigen, wie ich von der ersten Idee bis zur fertigen Software arbeite, als Eigenentwicklungen, nicht als Kundenaufträge. Zwei native iOS-Apps und drei browserbasierte Webanwendungen mit echter Live-Demo, dazu ein weiteres Projekt in Entwicklung.",
-  chips: ["SwiftUI", "React", "TypeScript", "Three.js"],
+  lead: "Sieben eigenständig entwickelte Anwendungen zeigen, wie ich von der ersten Idee bis zur fertigen Software arbeite, als Eigenentwicklungen, nicht als Kundenaufträge. Drei native iOS-Apps und drei browserbasierte Webanwendungen mit echter Live-Demo, dazu ein weiteres Projekt in Entwicklung.",
+  chips: ["SwiftUI", "React", "TypeScript", "Firebase", "Three.js"],
   primaryCta: "Projekt anfragen",
   secondaryCta: "Zum Kontakt",
 };
 
 // Content grounded in what the apps' own interfaces visibly show (real,
-// labelled screens — login, invoice form, game grid, etc.), not in
-// unverifiable backend behaviour: every bullet describes a screen or
+// labelled screens — login, OBD2 setup, invoice form, game grid, etc.), not
+// in unverifiable backend behaviour: every bullet describes a screen or
 // action the app actually presents, never a claim about the underlying
 // logic always succeeding. No invented features, user numbers, ratings or
 // release claims. Sample data visible in some screenshots (e.g. example
@@ -69,18 +71,6 @@ const PROJECT_DETAILS = {
       "Übersicht über offene und bezahlte Beträge",
     ],
   },
-  tano: {
-    kind: "iOS-App",
-    problem:
-      "Tano ist eine Minispiele-App für kurze Wissens- und Reaktions-Herausforderungen zwischendurch, ohne großen Einstieg, direkt spielbar.",
-    features: [
-      "Neun Spielmodi, u. a. Hauptstädte, Flaggen, Kontinente, Weltkarte und Guess the Song",
-      "„Höher oder Niedriger“ mit mehreren Datenkategorien, z. B. Fußball-Marktwerte, Länderflächen oder Olympia-Goldmedaillen",
-      "Ranking-Modus zum Sortieren von Top-10-Listen per Drag-and-drop",
-      "Lokaler Mehrspielermodus („Dümmste fliegt“, Multiplayer)",
-      "Punktesystem mit zeitabhängiger Wertung bei Guess the Song",
-    ],
-  },
   "3draum": {
     kind: "Webanwendung",
     problem:
@@ -107,6 +97,30 @@ const PROJECT_DETAILS = {
       "Teamübersicht mit Anwesenheitsstatus sowie Statistik zu Kranken- und Urlaubstagen",
     ],
   },
+  driveconnect: {
+    kind: "iOS-App",
+    problem:
+      "Wer sein Auto fährt, hat selten eine einfache Möglichkeit, eigene Fahrleistungen wie Beschleunigungszeiten nachzuvollziehen oder sich mit anderen zu vergleichen. DriveConnect verbindet sich dafür direkt mit einem OBD2-Adapter im Fahrzeug und macht Live-Fahrzeugdaten in einer übersichtlichen App nutzbar.",
+    features: [
+      "Verbindung zu OBD2-Bluetooth-Adaptern (BLE) für Live-Fahrzeugdaten",
+      "Messungen für 0–100 km/h, 100–200 km/h und Höchstgeschwindigkeit",
+      "Ranglisten zum Vergleich von Beschleunigungszeiten verschiedener Fahrzeuge",
+      "Nutzerprofil und Kontoverwaltung",
+      "Feedback-Bereich für Rückmeldungen und Feature-Wünsche",
+    ],
+  },
+  tano: {
+    kind: "iOS-App",
+    problem:
+      "Tano ist eine Minispiele-App für kurze Wissens- und Reaktions-Herausforderungen zwischendurch, ohne großen Einstieg, direkt spielbar.",
+    features: [
+      "Neun Spielmodi, u. a. Hauptstädte, Flaggen, Kontinente, Weltkarte und Guess the Song",
+      "„Höher oder Niedriger“ mit mehreren Datenkategorien, z. B. Fußball-Marktwerte, Länderflächen oder Olympia-Goldmedaillen",
+      "Ranking-Modus zum Sortieren von Top-10-Listen per Drag-and-drop",
+      "Lokaler Mehrspielermodus („Dümmste fliegt“, Multiplayer)",
+      "Punktesystem mit zeitabhängiger Wertung bei Guess the Song",
+    ],
+  },
 };
 
 function ClientProjectCard({ project }) {
@@ -120,26 +134,7 @@ function ClientProjectCard({ project }) {
           overflow: "hidden",
         })}
       >
-        <Box
-          sx={(th) => ({
-            position: "relative",
-            aspectRatio: "16/10",
-            backgroundColor: th.palette.background.default,
-            borderBottom: `1px solid ${th.palette.divider}`,
-          })}
-        >
-          {/* Visual-only: pointer-events disabled so visitors can't interact
-              with the embedded site inside this small frame. The button
-              below is the real, full-size link. */}
-          <Box
-            component="iframe"
-            src={project.link}
-            title={`Live-Vorschau: ${project.title}`}
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            sx={{ display: "block", width: "100%", height: "100%", border: 0, pointerEvents: "none" }}
-          />
-        </Box>
+        <WebsitePreviewPanel link={project.link} icon={project.icon} aspectRatio="16/10" />
 
         <Box sx={{ p: { xs: 3, md: 3.5 } }}>
           <Chip
@@ -205,32 +200,34 @@ function ComingSoonCard({ project }) {
           boxShadow: "0 2px 8px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04)",
         })}
       >
-        <Chip
-          label={project.badge}
-          size="small"
-          sx={(th) => ({
-            height: 24,
-            fontSize: 12,
-            fontWeight: 700,
-            borderRadius: "6px",
-            backgroundColor: alpha(th.palette.primary.main, 0.1),
-            color: "primary.textAccessible",
-          })}
-        />
-
-        <Typography
-          variant="h3"
-          sx={{ mt: 1.5, fontSize: { xs: 22, md: 26 }, letterSpacing: -0.4 }}
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "320px 1fr" },
+            gap: { xs: 3, md: 4 },
+            alignItems: "start",
+          }}
         >
-          {t(project.titleKey)}
-        </Typography>
+          <Box sx={{ maxWidth: { xs: 220, md: "100%" }, mx: { xs: "auto", md: 0 } }}>
+            <ComingSoonPreview label={t(project.noteKey)} aspectRatio="8/5" />
+          </Box>
 
-        <Typography
-          color="text.secondary"
-          sx={{ mt: 1.5, fontSize: { xs: 14.5, md: 15.5 }, lineHeight: 1.7 }}
-        >
-          {t(project.descriptionKey)}
-        </Typography>
+          <Box>
+            <Typography
+              variant="h3"
+              sx={{ fontSize: { xs: 22, md: 26 }, letterSpacing: -0.4 }}
+            >
+              {t(project.titleKey)}
+            </Typography>
+
+            <Typography
+              color="text.secondary"
+              sx={{ mt: 1.5, fontSize: { xs: 14.5, md: 15.5 }, lineHeight: 1.7 }}
+            >
+              {t(project.descriptionKey)}
+            </Typography>
+          </Box>
+        </Box>
       </Paper>
     </Reveal>
   );
@@ -261,11 +258,19 @@ function ProjectShowcase({ project, idx }) {
           }}
         >
           <Box sx={{ maxWidth: { xs: 220, md: "100%" }, mx: { xs: "auto", md: 0 } }}>
-            <ScreenshotGallery
-              title={title}
-              screenshots={project.screenshots || []}
-              aspectRatio={project.aspectRatio}
-            />
+            {project.websitePreview ? (
+              <WebsitePreviewPanel
+                link={project.link}
+                icon={project.icon}
+                aspectRatio={project.aspectRatio}
+              />
+            ) : (
+              <ScreenshotGallery
+                title={title}
+                screenshots={project.screenshots || []}
+                aspectRatio={project.aspectRatio}
+              />
+            )}
           </Box>
 
           <Box>
@@ -385,7 +390,7 @@ export default function Projects({ skipEntranceAnimation = false }) {
         sx={{ background: WASH.teal }}
       >
         <Box sx={{ display: "grid", gap: { xs: 3, md: 4 } }}>
-          {projects.map((project, idx) =>
+          {allProjects.map((project, idx) =>
             project.comingSoon ? (
               <ComingSoonCard key={project.id} project={project} />
             ) : (

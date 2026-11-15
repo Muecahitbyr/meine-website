@@ -50,9 +50,10 @@
     "apps": {
       "title": "Eigene Projekte & Lösungen",
       "subtitle": "Einblicke in meine eigenen App-Entwicklungen und digitalen Lösungen.",
-      "ownNote": "Rechno, Tano, 3DRaum, MBTimer, MBPlaner und Kardivo sind eigene Entwicklungen, keine Kundenprojekte.",
+      "ownNote": "Rechno, 3DRaum, MBTimer, MBPlaner und Kardivo sind eigene Entwicklungen, keine Kundenprojekte.",
       "devLink": "Mehr über App-Entwicklung in Kaufbeuren",
-      "projectsLink": "Alle Projekte im Detail ansehen"
+      "projectsLink": "Alle Projekte im Detail ansehen",
+      "websitesLabel": "Websites"
     },
     "contact": {
       "title": "Kontakt",
@@ -143,11 +144,6 @@
       "description": "Rechnungs-App für Kleinunternehmer und Unternehmen: Rechnungen einfach erstellen, verwalten und direkt versenden.",
       "note": "(Eigenentwicklung)"
     },
-    "tano": {
-      "title": "Tano",
-      "description": "Minispiele-App: Flaggen, Länder und Musik erraten, dazu Top-10-Ranglisten für kurze Runden zwischendurch.",
-      "note": "(Eigenentwicklung)"
-    },
     "3draum": {
       "title": "3DRaum",
       "description": "Browserbasierter 2D- und 3D-Raumplaner mit interaktiver Raumgestaltung, Möbelplatzierung, Kollisionserkennung, Projektverwaltung und Exportfunktionen.",
@@ -156,6 +152,16 @@
     "mbtimer": {
       "title": "MBTimer",
       "description": "Webbasierte Arbeitszeiterfassung für Arzt- und Zahnarztpraxen: Stempeln per PIN am Tablet, Urlaubsplanung, Zeitkorrekturen, Überstundenkonto und Teamübersicht in einer Anwendung.",
+      "note": "(Eigenentwicklung)"
+    },
+    "driveconnect": {
+      "title": "DriveConnect",
+      "description": "Personalisierte iOS-App zur Analyse und Darstellung von Fahrzeugdaten.",
+      "note": "(Eigenentwicklung)"
+    },
+    "tano": {
+      "title": "Tano",
+      "description": "Minispiele-App: Flaggen, Länder und Musik erraten, dazu Top-10-Ranglisten für kurze Runden zwischendurch.",
       "note": "(Eigenentwicklung)"
     }
   },

@@ -14,6 +14,8 @@ import { useTranslation } from "react-i18next";
 import Reveal from "./Reveal.jsx";
 import ScreenshotGallery from "./ScreenshotGallery.jsx";
 import ScrollParallax from "./ScrollParallax.jsx";
+import WebsitePreviewPanel from "./WebsitePreviewPanel.jsx";
+import ComingSoonPreview from "./ComingSoonPreview.jsx";
 
 // Alternating column depth — the classic staggered-grid parallax look
 const COLUMN_SPEEDS = [22, -14, 22];
@@ -89,7 +91,7 @@ function ProjectCard3D({ project, delay }) {
   const href = project.storeUrl || project.link;
   const ctaLabel = project.storeUrl
     ? t("projectCard.openStore")
-    : project.embedPreview
+    : project.websitePreview
       ? t("projectCard.openWebsite")
       : t("projectCard.openDemo");
 
@@ -222,38 +224,19 @@ function ProjectCard3D({ project, delay }) {
                 </Box>
               )}
 
-              {/* Preview — a live iframe for client website projects
-                  (embedPreview), a screenshot gallery for own apps */}
+              {/* Preview — a "coming soon" tile for a project that isn't
+                  live yet, a static browser-chrome panel for website
+                  projects (websitePreview), a screenshot gallery for own
+                  apps. */}
               <Box>
-                {project.embedPreview ? (
-                  <Box
-                    sx={(theme) => ({
-                      position: "relative",
-                      aspectRatio: project.aspectRatio || "16/10",
-                      borderRadius: "8px",
-                      overflow: "hidden",
-                      border: `1px solid ${theme.palette.divider}`,
-                      backgroundColor: theme.palette.background.default,
-                    })}
-                  >
-                    {/* Visual-only: pointer-events disabled so hovering the
-                        card can't be hijacked by the embedded site. The CTA
-                        button below is the real, full-size link. */}
-                    <Box
-                      component="iframe"
-                      src={project.link}
-                      title={`Live-Vorschau: ${title}`}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      sx={{
-                        display: "block",
-                        width: "100%",
-                        height: "100%",
-                        border: 0,
-                        pointerEvents: "none",
-                      }}
-                    />
-                  </Box>
+                {project.comingSoon ? (
+                  <ComingSoonPreview label={note} aspectRatio={project.aspectRatio} />
+                ) : project.websitePreview ? (
+                  <WebsitePreviewPanel
+                    link={project.link}
+                    icon={project.icon}
+                    aspectRatio={project.aspectRatio}
+                  />
                 ) : (
                   <ScreenshotGallery
                     title={title}
@@ -267,45 +250,47 @@ function ProjectCard3D({ project, delay }) {
               <Box sx={{ flex: 1 }} />
 
               {/* CTA */}
-              <Box sx={{ pt: 0.5 }}>
-                {href ? (
-                  <Button
-                    fullWidth
-                    component="a"
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    variant="contained"
-                    startIcon={<OpenInNewIcon sx={{ fontSize: 16 }} />}
-                    sx={{
-                      borderRadius: "8px",
-                      py: 1.1,
-                      fontWeight: 700,
-                      fontSize: 13,
-                      color: "primary.contrastText",
-                    }}
-                  >
-                    {ctaLabel}
-                  </Button>
-                ) : (
-                  <Box
-                    sx={{
-                      textAlign: "center",
-                      py: 1,
-                      borderRadius: "8px",
-                      border: (theme) => `1px solid ${theme.palette.divider}`,
-                    }}
-                  >
-                    <Typography
-                      variant="caption"
-                      color="text.secondary"
-                      sx={{ fontWeight: 600 }}
+              {!project.comingSoon && (
+                <Box sx={{ pt: 0.5 }}>
+                  {href ? (
+                    <Button
+                      fullWidth
+                      component="a"
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      variant="contained"
+                      startIcon={<OpenInNewIcon sx={{ fontSize: 16 }} />}
+                      sx={{
+                        borderRadius: "8px",
+                        py: 1.1,
+                        fontWeight: 700,
+                        fontSize: 13,
+                        color: "primary.contrastText",
+                      }}
                     >
-                      {note ?? t("projectCard.open")}
-                    </Typography>
-                  </Box>
-                )}
-              </Box>
+                      {ctaLabel}
+                    </Button>
+                  ) : (
+                    <Box
+                      sx={{
+                        textAlign: "center",
+                        py: 1,
+                        borderRadius: "8px",
+                        border: (theme) => `1px solid ${theme.palette.divider}`,
+                      }}
+                    >
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ fontWeight: 600 }}
+                      >
+                        {note ?? t("projectCard.open")}
+                      </Typography>
+                    </Box>
+                  )}
+                </Box>
+              )}
             </Box>
           </MotionBox>
         </motion.div>
@@ -315,26 +300,61 @@ function ProjectCard3D({ project, delay }) {
 }
 
 export default function Apps({ projects }) {
+  const { t } = useTranslation("common");
+
+  // Website projects (own apps and client work alike) get their own,
+  // wider row — they used to sit interleaved with the screenshot-style app
+  // cards in one 3-column grid, where their live preview had barely a
+  // third of a card's width to work with.
+  const appCards = projects.filter((p) => !p.websitePreview);
+  const websiteCards = projects.filter((p) => p.websitePreview);
+
   return (
-    <Box
-      sx={{
-        maxWidth: 1120,
-        mx: "auto",
-        display: "grid",
-        gridTemplateColumns: {
-          xs: "1fr",
-          sm: "repeat(2, 1fr)",
-          md: "repeat(3, 1fr)",
-        },
-        gap: 2,
-        alignItems: "stretch",
-      }}
-    >
-      {projects.map((p, idx) => (
-        <ScrollParallax key={p.id || p.titleKey} speed={COLUMN_SPEEDS[idx % 3]}>
-          <ProjectCard3D project={p} delay={idx * 50} />
-        </ScrollParallax>
-      ))}
+    <Box sx={{ maxWidth: 1120, mx: "auto" }}>
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "1fr",
+            sm: "repeat(2, 1fr)",
+            md: "repeat(3, 1fr)",
+          },
+          gap: 2,
+          alignItems: "stretch",
+        }}
+      >
+        {appCards.map((p, idx) => (
+          <ScrollParallax key={p.id || p.titleKey} speed={COLUMN_SPEEDS[idx % 3]}>
+            <ProjectCard3D project={p} delay={idx * 50} />
+          </ScrollParallax>
+        ))}
+      </Box>
+
+      {websiteCards.length > 0 && (
+        <Box sx={{ mt: { xs: 4, md: 5 } }}>
+          <Typography
+            variant="overline"
+            sx={{ display: "block", color: "primary.main", fontWeight: 700, letterSpacing: 1.5, fontSize: 11 }}
+          >
+            {t("sections.apps.websitesLabel")}
+          </Typography>
+          <Box
+            sx={{
+              mt: 1.5,
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)" },
+              gap: { xs: 2, md: 3 },
+              alignItems: "stretch",
+            }}
+          >
+            {websiteCards.map((p, idx) => (
+              <ScrollParallax key={p.id || p.titleKey} speed={idx % 2 === 0 ? 14 : -14}>
+                <ProjectCard3D project={p} delay={idx * 50} />
+              </ScrollParallax>
+            ))}
+          </Box>
+        </Box>
+      )}
     </Box>
   );
 }
