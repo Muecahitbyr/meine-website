@@ -134,7 +134,17 @@ function ClientProjectCard({ project }) {
           overflow: "hidden",
         })}
       >
-        <WebsitePreviewPanel link={project.link} icon={project.icon} aspectRatio="16/10" />
+        {project.screenshots?.length > 0 ? (
+          <Box
+            component="img"
+            src={project.screenshots[0]}
+            alt={`Screenshot von ${project.title}`}
+            loading="lazy"
+            sx={{ display: "block", width: "100%", aspectRatio: "16/10", objectFit: "cover" }}
+          />
+        ) : (
+          <WebsitePreviewPanel link={project.link} icon={project.icon} aspectRatio="16/10" />
+        )}
 
         <Box sx={{ p: { xs: 3, md: 3.5 } }}>
           <Chip
@@ -258,18 +268,20 @@ function ProjectShowcase({ project, idx }) {
           }}
         >
           <Box sx={{ maxWidth: { xs: 220, md: "100%" }, mx: { xs: "auto", md: 0 } }}>
-            {project.websitePreview ? (
+            {project.screenshots?.length > 0 ? (
+              <ScreenshotGallery
+                title={title}
+                screenshots={project.screenshots}
+                aspectRatio={project.aspectRatio}
+              />
+            ) : project.websitePreview ? (
               <WebsitePreviewPanel
                 link={project.link}
                 icon={project.icon}
                 aspectRatio={project.aspectRatio}
               />
             ) : (
-              <ScreenshotGallery
-                title={title}
-                screenshots={project.screenshots || []}
-                aspectRatio={project.aspectRatio}
-              />
+              <ScreenshotGallery title={title} screenshots={[]} aspectRatio={project.aspectRatio} />
             )}
           </Box>
 

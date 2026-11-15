@@ -225,12 +225,22 @@ function ProjectCard3D({ project, delay }) {
               )}
 
               {/* Preview — a "coming soon" tile for a project that isn't
-                  live yet, a static browser-chrome panel for website
-                  projects (websitePreview), a screenshot gallery for own
-                  apps. */}
+                  live yet, otherwise a real screenshot whenever one exists.
+                  The browser-chrome + logo panel (WebsitePreviewPanel) is
+                  only a fallback for a website project with no screenshot
+                  yet — a live iframe isn't used here since a cross-origin
+                  site's own cookie-consent banner can't be styled or
+                  cropped out of it. */}
               <Box>
                 {project.comingSoon ? (
                   <ComingSoonPreview label={note} aspectRatio={project.aspectRatio} />
+                ) : project.screenshots?.length > 0 ? (
+                  <ScreenshotGallery
+                    title={title}
+                    screenshots={project.screenshots}
+                    isHovered={isHovered && !disabled}
+                    aspectRatio={project.aspectRatio}
+                  />
                 ) : project.websitePreview ? (
                   <WebsitePreviewPanel
                     link={project.link}
@@ -240,7 +250,7 @@ function ProjectCard3D({ project, delay }) {
                 ) : (
                   <ScreenshotGallery
                     title={title}
-                    screenshots={project.screenshots || []}
+                    screenshots={[]}
                     isHovered={isHovered && !disabled}
                     aspectRatio={project.aspectRatio}
                   />

@@ -11,10 +11,13 @@ export const clientProjects = [
     badge: "Kundenprojekt",
     link: "https://snackpointkf.de",
     icon: "/websites/snackpoint-logo.webp",
-    // Shows a static browser-chrome + logo panel (WebsitePreviewPanel)
-    // rather than a live iframe of the real site — a cross-origin iframe
-    // can't be styled or cropped from here, so any cookie-consent banner
-    // the embedded site shows would render as-is, cramped, inside it.
+    aspectRatio: "8 / 5",
+    // Real screenshot of the live site (not a live iframe — a cross-origin
+    // iframe can't be styled or cropped from here, so any cookie-consent
+    // banner the embedded site shows would render as-is, cramped, inside
+    // it). websitePreview just groups it into the wider "Websites" row on
+    // the homepage, see Apps.jsx.
     websitePreview: true,
+    screenshots: ["/screenshots/SnackPoint/SnackPoint1.webp"],
   },
 ];

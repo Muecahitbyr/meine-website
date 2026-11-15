@@ -7,13 +7,14 @@ export const projects = [
     descriptionKey: "projects.mbplaner.description",
     tags: ["React", "TypeScript", "Terminbuchung", "SaaS"],
     link: "https://mbplaner.vercel.app",
-    aspectRatio: "16 / 10",
+    aspectRatio: "8 / 5",
     icon: "/websites/mbplaner-icon.svg",
-    // Shows a static browser-chrome + logo panel (WebsitePreviewPanel)
-    // instead of a live iframe — mbplaner.vercel.app has its own
-    // cookie-consent banner, which a cross-origin iframe can't be styled
-    // or cropped to hide.
+    // Real screenshot of the live site (not a live iframe — mbplaner.vercel.app
+    // has its own cookie-consent banner that a cross-origin iframe can't be
+    // styled or cropped to hide). websitePreview just groups it into the
+    // wider "Websites" row on the homepage, see Apps.jsx.
     websitePreview: true,
+    screenshots: [`/screenshots/MBPlaner/MBPlaner1.${EXT}`],
   },
   {
     id: "rechno",
