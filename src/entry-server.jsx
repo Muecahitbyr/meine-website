@@ -37,6 +37,7 @@ import Imprint from "./components/Imprint.jsx";
 import Privacy from "./components/Privacy.jsx";
 import LandingPage from "./pages/LandingPage.jsx";
 import Projects from "./pages/Projects.jsx";
+import WebsiteKostenKaufbeuren from "./pages/WebsiteKostenKaufbeuren.jsx";
 
 const RESOLVED_BY_PATH = {
   "/": { About, TechStack, Apps, Contact },
@@ -44,6 +45,7 @@ const RESOLVED_BY_PATH = {
   "/app-entwicklung-kaufbeuren": { LandingPage },
   "/ki-automatisierung": { LandingPage },
   "/seo-kaufbeuren": { LandingPage },
+  "/ratgeber/webseite-kosten-kaufbeuren": { WebsiteKostenKaufbeuren },
   "/projekte": { Projects },
   "/impressum": { Imprint },
   "/datenschutz": { Privacy },

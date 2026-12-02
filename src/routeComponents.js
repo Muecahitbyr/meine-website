@@ -33,6 +33,9 @@ export const LazyImprint = lazy(() => import("./components/Imprint.jsx"));
 export const LazyPrivacy = lazy(() => import("./components/Privacy.jsx"));
 export const LazyLandingPage = lazy(() => import("./pages/LandingPage.jsx"));
 export const LazyProjects = lazy(() => import("./pages/Projects.jsx"));
+export const LazyWebsiteKostenKaufbeuren = lazy(() =>
+  import("./pages/WebsiteKostenKaufbeuren.jsx"),
+);
 
 export const ROUTE_MODULE_LOADERS = {
   "/": () =>
@@ -55,6 +58,10 @@ export const ROUTE_MODULE_LOADERS = {
     import("./pages/LandingPage.jsx").then((m) => ({ LandingPage: m.default })),
   "/seo-kaufbeuren": () =>
     import("./pages/LandingPage.jsx").then((m) => ({ LandingPage: m.default })),
+  "/ratgeber/webseite-kosten-kaufbeuren": () =>
+    import("./pages/WebsiteKostenKaufbeuren.jsx").then((m) => ({
+      WebsiteKostenKaufbeuren: m.default,
+    })),
   "/projekte": () =>
     import("./pages/Projects.jsx").then((m) => ({ Projects: m.default })),
   "/impressum": () =>

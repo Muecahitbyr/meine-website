@@ -102,6 +102,22 @@ export const ROUTES = {
     // Same reasoning as the other landing pages: content lives in the shared
     // src/data/landingPages.js, so no contentFiles.
   },
+  "/ratgeber/webseite-kosten-kaufbeuren": {
+    title: "Was kostet eine Webseite für einen Betrieb in Kaufbeuren? | Bayar Solutions",
+    description:
+      "Was eine Unternehmenswebsite in Kaufbeuren kostet, was den Preis beeinflusst und mit welchen laufenden Kosten Sie rechnen sollten, mit zwei Beispielen aus der Praxis.",
+    // Article, not Service: this page answers a question, it doesn't sell a
+    // bookable service, so a Service/BreadcrumbList schema would misrepresent
+    // it like on /projekte — see buildArticleLd below instead of
+    // buildServiceLd. No `service` field here is what renderSeoHead uses to
+    // pick that branch.
+    article: {
+      headline: "Was kostet eine Webseite für einen Betrieb in Kaufbeuren?",
+      breadcrumb: "Webseiten-Kosten",
+      datePublished: "2026-12-02",
+    },
+    contentFiles: ["src/pages/WebsiteKostenKaufbeuren.jsx"],
+  },
   "/projekte": {
     title: "Projekte & Eigenentwicklungen | Bayar Solutions",
     description:
@@ -136,6 +152,7 @@ export const SITEMAP_ROUTES = [
   "/app-entwicklung-kaufbeuren",
   "/ki-automatisierung",
   "/seo-kaufbeuren",
+  "/ratgeber/webseite-kosten-kaufbeuren",
   "/projekte",
   "/impressum",
   "/datenschutz",
@@ -214,6 +231,43 @@ export function buildServiceLd(path) {
   };
 }
 
+// Article + breadcrumb data for a guide page like /ratgeber/webseite-kosten-
+// kaufbeuren. Mirrors buildServiceLd's shape (a @graph with BreadcrumbList
+// and, when the route has one, its FAQPage) but with an Article as the
+// main entity instead of a Service, since a guide answers a question
+// rather than selling a bookable service.
+function buildArticleLd(path) {
+  const { description, article } = ROUTES[path];
+  const url = urlFor(path);
+  const faqLd = buildFaqLd(path);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: article.headline,
+        description,
+        url,
+        inLanguage: "de-DE",
+        datePublished: article.datePublished,
+        dateModified: article.dateModified ?? article.datePublished,
+        author: { "@type": "Person", name: "Mücahit Bayar" },
+        publisher: { "@type": "ProfessionalService", "@id": ORG_ID, name: "Bayar Solutions" },
+        mainEntityOfPage: url,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Startseite", item: `${ORIGIN}/` },
+          { "@type": "ListItem", position: 2, name: article.breadcrumb, item: url },
+        ],
+      },
+      ...(faqLd ? [faqLd] : []),
+    ],
+  };
+}
+
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -222,7 +276,7 @@ export const SEO_END = "<!-- seo:end -->";
 
 /** The route-dependent part of <head>, as an HTML string. */
 export function renderSeoHead(path) {
-  const { title, description, service } = ROUTES[path];
+  const { title, description, service, article } = ROUTES[path];
   const url = urlFor(path);
   const lines = [
     SEO_START,
@@ -236,9 +290,12 @@ export function renderSeoHead(path) {
     `<meta name="twitter:title" content="${esc(title)}" />`,
     `<meta name="twitter:description" content="${esc(description)}" />`,
   ];
-  if (service) {
+  // A route is either a bookable Service or an informational Article, never
+  // both — see each route's own comment in ROUTES for why.
+  const ld = service ? buildServiceLd(path) : article ? buildArticleLd(path) : null;
+  if (ld) {
     // "<" escaped so the JSON can never terminate the script element
-    const json = JSON.stringify(buildServiceLd(path)).replace(/</g, "\\u003c");
+    const json = JSON.stringify(ld).replace(/</g, "\\u003c");
     lines.push(`<script type="application/ld+json" data-route-ld>${json}</script>`);
   }
   lines.push(SEO_END);

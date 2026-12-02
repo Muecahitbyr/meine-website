@@ -6,11 +6,17 @@
 //
 // Plain data only (q/a/link strings) — no DOM, no React, no icons — so it's
 // safe to import from anywhere.
+import { WEBSITE_STARTING_PRICE } from "./pricing.js";
+
 export const FAQ = {
   "/webseiten-kaufbeuren": [
     {
       q: "Was kostet eine Unternehmenswebsite?",
-      a: "Das hängt vom Umfang ab: Anzahl der Seiten, gewünschte Funktionen und ob Texte und Bilder schon vorhanden sind. Deshalb nenne ich keine Pauschalpreise. Nach einem kurzen Erstgespräch erhalten Sie ein individuelles, nachvollziehbares Angebot.",
+      a: `Eine kleine Unternehmenswebsite mit wenigen Seiten beginnt bei ${WEBSITE_STARTING_PRICE}. Der Preis steigt mit der Anzahl der Seiten und mit Sonderfunktionen wie einer Terminbuchung oder einem Online-Shop. Auch eigene Texte und Fotos, die ich erst noch erstellen oder aufbereiten muss, wirken sich auf den Preis aus. Nach einem kurzen Erstgespräch erhalten Sie ein individuelles, nachvollziehbares Angebot. Eine ausführliche Aufschlüsselung finden Sie im`,
+      link: {
+        to: "/ratgeber/webseite-kosten-kaufbeuren",
+        label: "Ratgeber zu Webseiten-Kosten in Kaufbeuren",
+      },
     },
     {
       q: "Wie lange dauert die Erstellung?",
@@ -131,6 +137,25 @@ export const FAQ = {
       q: "Können bestehende Systeme eingebunden werden?",
       a: "Häufig ja, sofern Ihr bestehendes System eine Schnittstelle (API) anbietet oder sich Daten strukturiert exportieren lassen. Das prüfe ich zu Beginn, damit später keine Überraschungen entstehen. Wenn dafür eine neue Anwendung oder ein eigenes Backend sinnvoll ist, übernehme ich auch das. Mehr dazu unter",
       link: { to: "/app-entwicklung-kaufbeuren", label: "App- und Softwareentwicklung in Kaufbeuren" },
+    },
+  ],
+
+  "/ratgeber/webseite-kosten-kaufbeuren": [
+    {
+      q: `Ist der Preis von ${WEBSITE_STARTING_PRICE} ein Festpreis?`,
+      a: "Nein, das ist der Einstiegspreis für eine kleine, einfache Website. Den tatsächlichen Preis für Ihr Projekt nenne ich Ihnen nach einem kurzen Erstgespräch, in dem wir Umfang und Funktionen klären.",
+    },
+    {
+      q: "Kann ich zuerst klein anfangen und später erweitern?",
+      a: "Ja. Viele Websites starten schlank und wachsen mit weiteren Seiten oder Funktionen, sobald der Bedarf da ist. Das bespreche ich gerne vorab, damit die technische Grundlage das von Anfang an zulässt.",
+    },
+    {
+      q: "Was ist, wenn ich noch keine Texte oder Fotos habe?",
+      a: "Das ist kein Hindernis. Ich kann Texte formulieren und bei der Bildauswahl helfen. Das wirkt sich allerdings auf den Preis aus, weil dafür zusätzlicher Aufwand entsteht.",
+    },
+    {
+      q: "Bekomme ich ein schriftliches Angebot?",
+      a: "Ja. Nach dem Erstgespräch erhalten Sie ein nachvollziehbares Angebot, in dem Leistungen und Preis aufgeschlüsselt sind, bevor etwas beauftragt wird.",
     },
   ],
 };

@@ -186,6 +186,10 @@ export default function seoHead() {
           .replace(BLOCK, () => renderSeoHead(route))
           .replace(ROOT_DIV, () => `<div id="root">${bodies[route]}</div>`);
         const file = route === "/" ? indexPath : path.join(outDir, `${route.slice(1)}.html`);
+        // A nested route (e.g. /ratgeber/webseite-kosten-kaufbeuren) writes
+        // into a subfolder that doesn't exist yet — writeFileSync doesn't
+        // create intermediate directories on its own.
+        fs.mkdirSync(path.dirname(file), { recursive: true });
         fs.writeFileSync(file, html);
       }
 

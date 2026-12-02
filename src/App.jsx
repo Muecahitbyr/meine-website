@@ -26,6 +26,7 @@ import {
   LazyPrivacy,
   LazyLandingPage,
   LazyProjects,
+  LazyWebsiteKostenKaufbeuren,
 } from "./routeComponents.js";
 
 // Renders `resolved` (a plain component, already available — either from
@@ -283,6 +284,17 @@ export default function App({ resolvedComponents = NO_RESOLVED_COMPONENTS }) {
                 lazy={LazyLandingPage}
                 instanceKey="seo"
                 pageKey="seo"
+                skipEntranceAnimation={isFirstRender}
+              />
+            }
+          />
+
+          <Route
+            path="/ratgeber/webseite-kosten-kaufbeuren"
+            element={
+              <RouteSlot
+                resolved={resolvedComponents.WebsiteKostenKaufbeuren}
+                lazy={LazyWebsiteKostenKaufbeuren}
                 skipEntranceAnimation={isFirstRender}
               />
             }

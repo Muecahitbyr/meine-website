@@ -110,6 +110,18 @@ export default function Footer() {
           </Typography>
           <Typography
             component={RouterLink}
+            to="/ratgeber/webseite-kosten-kaufbeuren"
+            variant="body2"
+            sx={{
+              color: "text.secondary",
+              textDecoration: "none",
+              "&:hover": { color: "text.primary" },
+            }}
+          >
+            {t("footer.ratgeberLink")}
+          </Typography>
+          <Typography
+            component={RouterLink}
             to="/projekte"
             variant="body2"
             sx={{

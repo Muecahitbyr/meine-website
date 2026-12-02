@@ -42,6 +42,7 @@ import StorefrontRoundedIcon from "@mui/icons-material/StorefrontRounded";
 import NfcRoundedIcon from "@mui/icons-material/NfcRounded";
 
 import { FAQ } from "./faq.js";
+import { WEBSITE_STARTING_PRICE } from "./pricing.js";
 
 // Kept in sync with the address shown on the Contact section / Impressum.
 export const CONTACT_EMAIL = "bayar-solutions@outlook.de";
@@ -62,6 +63,7 @@ export const LANDING_PAGES = {
       title: "Webdesign in Kaufbeuren: Webseiten für Unternehmen im Allgäu",
       lead: "Sie suchen einen Webdesigner in Kaufbeuren, der Ihre Website selbst baut und danach erreichbar bleibt? Ich bin Mücahit Bayar und entwickle mit Bayar Solutions Webseiten für Betriebe und Selbstständige in Kaufbeuren und im Allgäu. Sie haben einen Ansprechpartner für Planung, Webdesign, Technik und Betreuung. Jede Seite ist individuell programmiert, lädt schnell und funktioniert auf dem Handy genauso gut wie am Rechner.",
       chips: [
+        `Ab ${WEBSITE_STARTING_PRICE}`,
         "Individuell entwickelt",
         "Für Smartphone & Desktop",
         "Schnelle Ladezeiten",
