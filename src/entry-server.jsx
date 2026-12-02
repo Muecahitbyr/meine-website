@@ -43,6 +43,7 @@ const RESOLVED_BY_PATH = {
   "/webseiten-kaufbeuren": { LandingPage },
   "/app-entwicklung-kaufbeuren": { LandingPage },
   "/ki-automatisierung": { LandingPage },
+  "/seo-kaufbeuren": { LandingPage },
   "/projekte": { Projects },
   "/impressum": { Imprint },
   "/datenschutz": { Privacy },

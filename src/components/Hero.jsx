@@ -334,13 +334,16 @@ export default function Hero({ skipEntranceAnimation = false }) {
                         textShadow: word.accent
                           ? `0 0 32px ${alpha(theme.palette.primary.main, 0.55)}, 0 0 72px ${alpha(theme.palette.primary.main, 0.22)}`
                           : "none",
-                        marginRight: word.breakAfter ? 0 : "0.28em",
                       }}
                     >
                       {word.text}
                     </motion.span>
                   );
-                  return word.breakAfter ? [el, <br key={`br-${i}`} />] : [el];
+                  // Real space characters between the words (instead of a
+                  // CSS margin): with margins only, the H1's text content
+                  // read "ModerneSoftware fürUnternehmen" for crawlers.
+                  if (word.breakAfter) return [el, " ", <br key={`br-${i}`} />];
+                  return i < headlineWords.length - 1 ? [el, " "] : [el];
                 })}
               </motion.span>
             </Typography>

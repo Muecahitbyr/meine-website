@@ -2,16 +2,17 @@
 
 > Bayar Solutions entwickelt Webseiten, Apps und KI-Automatisierungen für Unternehmen und Selbstständige in Kaufbeuren und im Allgäu.
 
-Bayar Solutions ist ein Einzelunternehmen von Mücahit Bayar mit Sitz in Deutschland, tätig für Kundschaft in Kaufbeuren und im Allgäu. Angeboten werden drei Leistungsbereiche: die Erstellung von Unternehmenswebsites, individuelle App-Entwicklung (nativ für iOS/Android sowie Web-Anwendungen) und KI-Automatisierung zur Optimierung von Geschäftsprozessen. Alle Projekte werden direkt von Mücahit Bayar umgesetzt, ohne Zwischenstationen. Referenzen sind eigenständig entwickelte Anwendungen (u. a. eine iOS-Zeiterfassungs-App und ein browserbasierter 3D-Raumplaner), dokumentiert auf der Projekte-Seite.
+Bayar Solutions ist ein Einzelunternehmen von Mücahit Bayar mit Sitz in Deutschland, tätig für Kundschaft in Kaufbeuren und im Allgäu. Angeboten werden Webdesign und die Erstellung von Unternehmenswebsites, individuelle App-Entwicklung (nativ für iOS/Android sowie Web-Anwendungen), KI-Automatisierung von Geschäftsprozessen sowie SEO für lokale Betriebe inklusive Google-Unternehmensprofil und NFC-Bewertungsaufstellern. Alle Projekte werden direkt von Mücahit Bayar umgesetzt, ohne Zwischenstationen. Referenzen sind die Kundenwebseite für den Snack Point in Kaufbeuren (snackpointkf.de) sowie eigenständig entwickelte Anwendungen, u. a. die iOS-Rechnungs-App Rechno, die Web-Zeiterfassung MBTimer und der browserbasierte 3D-Raumplaner 3DRaum, dokumentiert auf der Projekte-Seite.
 
-Kontakt ausschließlich per E-Mail: bayar-solutions@outlook.de
+Kontakt per E-Mail: bayar-solutions@outlook.de, Telefon: 0157 54258305
 
 ## Leistungen
 
-- [Webseiten in Kaufbeuren](https://www.bayar-solutions.de/webseiten-kaufbeuren): Webdesign und Webentwicklung für Unternehmen und Selbstständige.
+- [Webdesign in Kaufbeuren](https://www.bayar-solutions.de/webseiten-kaufbeuren): Webdesign und Webentwicklung für Unternehmen und Selbstständige in Kaufbeuren und im Ostallgäu.
 - [App-Entwicklung in Kaufbeuren](https://www.bayar-solutions.de/app-entwicklung-kaufbeuren): Individuelle native und webbasierte Apps.
-- [KI-Automatisierung in Kaufbeuren](https://www.bayar-solutions.de/ki-automatisierung): Automatisierung von Geschäftsprozessen und Workflows.
-- [Projekte & Eigenentwicklungen](https://www.bayar-solutions.de/projekte): Eigenständig entwickelte Apps als Arbeitsproben.
+- [KI-Automatisierung im Allgäu](https://www.bayar-solutions.de/ki-automatisierung): Automatisierung von Geschäftsprozessen und Workflows.
+- [SEO in Kaufbeuren](https://www.bayar-solutions.de/seo-kaufbeuren): Technische SEO, Google-Unternehmensprofil und mehr Google-Bewertungen für lokale Betriebe.
+- [Projekte & Eigenentwicklungen](https://www.bayar-solutions.de/projekte): Kundenprojekte und eigenständig entwickelte Apps als Arbeitsproben.
 
 ## Weitere Seiten
 

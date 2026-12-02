@@ -15,13 +15,13 @@ export const ORG_ID = `${ORIGIN}/#organization`;
 // (RouteSeo.jsx imports this same module) — no Node APIs in this file.
 export const ROUTES = {
   "/": {
-    // Title: 52 chars (was 59) — shorter than before despite covering all
-    // three core services, so no truncation risk. "KI" rather than the
-    // longer "KI-Automatisierung" keeps it compact; the dedicated
-    // /ki-automatisierung route below still owns that exact, more specific
-    // phrase in its own title, so this doesn't cannibalize it — it's a
-    // broader entity-level signal, not a competing exact-match target.
-    title: "Bayar Solutions | Webseiten, Apps & KI in Kaufbeuren",
+    // Title: 51 chars. Brand + "Softwareentwicklung Kaufbeuren" only. The
+    // previous title ("Webseiten, Apps & KI in Kaufbeuren") targeted the same
+    // terms as the three service pages, and Search Console showed the
+    // homepage and /webseiten-kaufbeuren alternating for "webdesigner
+    // kaufbeuren" (2026-12 audit). Each service term now has exactly one
+    // page that owns it; the homepage owns the brand and the umbrella term.
+    title: "Bayar Solutions | Softwareentwicklung in Kaufbeuren",
     // Description: 131 chars (was 151, limit ~160) — room freed up by
     // dropping the generic "individuell, schnell und aus einer Hand" tail
     // (unverifiable speed/quality claim, not needed) made space for the
@@ -46,13 +46,15 @@ export const ROUTES = {
     ],
   },
   "/webseiten-kaufbeuren": {
-    title: "Webdesign Kaufbeuren | Webseiten erstellen | Bayar Solutions",
+    // "Webdesigner" added (2026-12 audit): the page had impressions for
+    // "webdesigner kaufbeuren" but the word appeared nowhere on it.
+    title: "Webdesign Kaufbeuren | Webdesigner im Allgäu | Bayar Solutions",
     description:
-      "Professionelles Webdesign in Kaufbeuren: Bayar Solutions erstellt moderne, schnelle Webseiten für Unternehmen und Selbstständige im Allgäu. Jetzt anfragen.",
+      "Webdesigner aus Kaufbeuren: Ich baue schnelle, individuelle Webseiten für Betriebe und Selbstständige im Allgäu und betreue sie auch nach dem Start.",
     service: {
-      name: "Webseiten für Unternehmen in Kaufbeuren",
-      serviceType: "Webseitenerstellung und Webentwicklung",
-      breadcrumb: "Webseiten Kaufbeuren",
+      name: "Webdesign in Kaufbeuren",
+      serviceType: "Webdesign und Website-Erstellung",
+      breadcrumb: "Webdesign Kaufbeuren",
     },
     // No contentFiles: its content (src/data/landingPages.js) and the one
     // that renders it (src/pages/LandingPage.jsx) are both shared with
@@ -63,9 +65,9 @@ export const ROUTES = {
     // which the sitemap omits for this URL instead (see buildSitemap).
   },
   "/app-entwicklung-kaufbeuren": {
-    title: "App-Entwicklung in Kaufbeuren | Bayar Solutions",
+    title: "App entwickeln lassen in Kaufbeuren | Bayar Solutions",
     description:
-      "Individuelle App-Entwicklung für Unternehmen und Selbstständige in Kaufbeuren und im Allgäu, von der Idee bis zur fertigen Anwendung.",
+      "App entwickeln lassen in Kaufbeuren: iOS-, Android- und Web-Apps für Betriebe im Allgäu. Ein Ansprechpartner für Planung, Entwicklung und Veröffentlichung.",
     service: {
       name: "App-Entwicklung für Unternehmen in Kaufbeuren",
       serviceType: "App-Entwicklung",
@@ -74,17 +76,31 @@ export const ROUTES = {
     // Same reasoning as /webseiten-kaufbeuren above.
   },
   "/ki-automatisierung": {
-    title: "KI-Automatisierung Kaufbeuren | Bayar Solutions",
+    // "Allgäu" moved into title and H1 (2026-12 audit): the only query this
+    // page showed up for was "ki automatisierung allgäu", at position ~90.
+    title: "KI-Automatisierung Allgäu & Kaufbeuren | Bayar Solutions",
     description:
-      "Individuelle KI-Automatisierung für Unternehmen und Selbstständige in Kaufbeuren und im Allgäu: Geschäftsprozesse automatisieren, Workflows verbinden und Zeit sparen.",
+      "KI-Automatisierung für Betriebe im Allgäu: E-Mails, Rechnungen und Daten zwischen Programmen automatisch verarbeiten. Ehrliche Einschätzung aus Kaufbeuren.",
     service: {
-      name: "KI-Automatisierung für Unternehmen in Kaufbeuren",
+      name: "KI-Automatisierung im Allgäu und in Kaufbeuren",
       serviceType: "KI-Automatisierung und Prozessautomatisierung",
-      breadcrumb: "KI-Automatisierung Kaufbeuren",
+      breadcrumb: "KI-Automatisierung Allgäu",
     },
     // Same reasoning as /webseiten-kaufbeuren and /app-entwicklung-kaufbeuren
     // above: content lives in src/data/landingPages.js, shared with both of
     // those pages, so no contentFiles here either.
+  },
+  "/seo-kaufbeuren": {
+    title: "SEO Kaufbeuren | Bei Google gefunden werden | Bayar Solutions",
+    description:
+      "SEO für Betriebe in Kaufbeuren und im Allgäu: Technik, Texte und Google-Unternehmensprofil so einrichten, dass Kunden aus der Region Sie finden.",
+    service: {
+      name: "SEO in Kaufbeuren",
+      serviceType: "Suchmaschinenoptimierung und lokale SEO",
+      breadcrumb: "SEO Kaufbeuren",
+    },
+    // Same reasoning as the other landing pages: content lives in the shared
+    // src/data/landingPages.js, so no contentFiles.
   },
   "/projekte": {
     title: "Projekte & Eigenentwicklungen | Bayar Solutions",
@@ -110,15 +126,19 @@ export const ROUTES = {
   },
 };
 
-// Routes listed in public/sitemap.xml. Kept as an explicit subset (not just
-// every key in ROUTES) because /impressum and /datenschutz are deliberately
-// left out of the sitemap.
+// Routes listed in sitemap.xml. /impressum and /datenschutz were left out
+// until 2026-12; Search Console's URL inspection then reported both as
+// "URL is unknown to Google" (never crawled). A reachable Impressum is a
+// trust signal for a local business, so both are listed now.
 export const SITEMAP_ROUTES = [
   "/",
   "/webseiten-kaufbeuren",
   "/app-entwicklung-kaufbeuren",
   "/ki-automatisierung",
+  "/seo-kaufbeuren",
   "/projekte",
+  "/impressum",
+  "/datenschutz",
 ];
 
 export const urlFor = (path) => (path === "/" ? `${ORIGIN}/` : `${ORIGIN}${path}`);

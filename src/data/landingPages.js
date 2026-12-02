@@ -33,6 +33,13 @@ import SmartToyRoundedIcon from "@mui/icons-material/SmartToyRounded";
 import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 import AccountTreeRoundedIcon from "@mui/icons-material/AccountTreeRounded";
 import StorageRoundedIcon from "@mui/icons-material/StorageRounded";
+import PlaceRoundedIcon from "@mui/icons-material/PlaceRounded";
+import QueryStatsRoundedIcon from "@mui/icons-material/QueryStatsRounded";
+import TitleRoundedIcon from "@mui/icons-material/TitleRounded";
+import ArticleRoundedIcon from "@mui/icons-material/ArticleRounded";
+import DataObjectRoundedIcon from "@mui/icons-material/DataObjectRounded";
+import StorefrontRoundedIcon from "@mui/icons-material/StorefrontRounded";
+import NfcRoundedIcon from "@mui/icons-material/NfcRounded";
 
 import { FAQ } from "./faq.js";
 
@@ -52,8 +59,8 @@ export const LANDING_PAGES = {
     mailSubject: "Anfrage Unternehmenswebsite",
     hero: {
       overline: "Webseiten",
-      title: "Webdesign in Kaufbeuren: professionelle Webseiten für Unternehmen",
-      lead: "Sie möchten eine professionelle Website erstellen lassen? Bayar Solutions entwickelt moderne, schnelle und individuelle Webseiten für Unternehmen und Selbstständige in Kaufbeuren und im Allgäu. Von der Planung über das Webdesign bis zur Veröffentlichung erhalten Sie eine Website, die Ihr Unternehmen optimal präsentiert und potenziellen Kunden die Kontaktaufnahme erleichtert.",
+      title: "Webdesign in Kaufbeuren: Webseiten für Unternehmen im Allgäu",
+      lead: "Sie suchen einen Webdesigner in Kaufbeuren, der Ihre Website selbst baut und danach erreichbar bleibt? Ich bin Mücahit Bayar und entwickle mit Bayar Solutions Webseiten für Betriebe und Selbstständige in Kaufbeuren und im Allgäu. Sie haben einen Ansprechpartner für Planung, Webdesign, Technik und Betreuung. Jede Seite ist individuell programmiert, lädt schnell und funktioniert auf dem Handy genauso gut wie am Rechner.",
       chips: [
         "Individuell entwickelt",
         "Für Smartphone & Desktop",
@@ -204,16 +211,22 @@ export const LANDING_PAGES = {
       paragraphs: [
         "Bayar Solutions arbeitet für Unternehmen und Selbstständige aus Kaufbeuren und dem Allgäu. Wer lokal Kunden gewinnen will, wird meist konkret gesucht: nach einem Betrieb in der Nähe, mit klaren Angaben zu Leistungen und Erreichbarkeit.",
         "Genau darauf richte ich Struktur und Inhalte Ihrer Website aus: mit eindeutigem Bezug zu Ihrer Region, verständlichen Leistungsbeschreibungen und einem Kontaktweg, der auf jedem Gerät funktioniert.",
-        "Die Zusammenarbeit läuft unkompliziert digital, ein erster Kontakt per E-Mail genügt. Auf Wunsch stimmen wir uns auch persönlich ab.",
+        "Ich arbeite von Kaufbeuren aus für Betriebe in der Stadt und im Ostallgäu, zum Beispiel in Marktoberdorf, Buchloe, Mauerstetten oder Pforzen. Das meiste läuft per E-Mail und Telefon. Wenn Sie lieber am Tisch sprechen, komme ich für ein Treffen vorbei.",
       ],
       cardTitle: "Einzugsgebiet",
-      cardPoints: ["Kaufbeuren", "Allgäu", "Auf Wunsch auch darüber hinaus"],
+      cardPoints: [
+        "Kaufbeuren",
+        "Ostallgäu: Marktoberdorf, Buchloe, Mauerstetten, Pforzen",
+        "Ganzes Allgäu und auf Wunsch darüber hinaus",
+      ],
     },
     references: {
-      title: "Eigene Projekte",
-      text: "Meine bisherigen Projekte sind eigene App-Entwicklungen, vom Rechnungsprogramm bis zur Quiz-App, keine Kundenaufträge. Sie zeigen, wie ich Oberflächen gestalte und Funktionen umsetze. Einen Überblick mit Screenshots finden Sie auf der Startseite.",
+      title: "Referenz aus Kaufbeuren",
+      text: "Für den Snack Point in Kaufbeuren, einen Kiosk mit Hermes PaketShop und Lotto-Annahme, habe ich die Webseite snackpointkf.de gebaut. Kunden finden dort die Leistungen, die Öffnungszeiten, den Weg zum Laden und die Kontaktdaten. Dazu gibt es eine Wunschliste, über die Kunden Produkte vorschlagen können.",
       link: "Alle Projekte ansehen",
+      linkTo: "/projekte",
       showApps: false,
+      showClients: true,
     },
     faq: {
       title: "Häufige Fragen zur Website-Erstellung",
@@ -407,13 +420,13 @@ export const LANDING_PAGES = {
     mailSubject: "Anfrage KI-Automatisierung",
     hero: {
       overline: "KI-Automatisierung",
-      title: "KI-Automatisierung für Unternehmen in Kaufbeuren",
-      lead: "Wiederkehrende Aufgaben kosten Zeit, die an anderer Stelle fehlt. Ich entwickle individuelle KI-Automatisierungen und Softwarelösungen für Unternehmen und Selbstständige in Kaufbeuren und im Allgäu, von einzelnen automatisierten Abläufen bis zur Anbindung bestehender Systeme.",
+      title: "KI-Automatisierung für Unternehmen im Allgäu und in Kaufbeuren",
+      lead: "In vielen Betrieben im Allgäu geht Zeit für Aufgaben drauf, die immer gleich ablaufen: E-Mails sortieren oder Rechnungsdaten von Hand ins nächste Programm tippen. Ich setze für Unternehmen in Kaufbeuren und im ganzen Allgäu KI-Automatisierungen um, die solche Abläufe übernehmen. Vorher sage ich Ihnen ehrlich, ob sich das bei Ihnen lohnt oder ob eine einfachere Lösung reicht.",
       chips: [
         "KI-Automatisierung",
         "Workflow-Automatisierung",
         "Prozessautomatisierung",
-        "Kaufbeuren & Allgäu",
+        "Allgäu & Kaufbeuren",
       ],
       primaryCta: "Projekt anfragen",
       secondaryCta: "Projekte ansehen",
@@ -533,6 +546,152 @@ export const LANDING_PAGES = {
         text: "Benötigen Sie dafür auch eine neue App oder individuelle Software?",
         to: "/app-entwicklung-kaufbeuren",
         label: "Zur App- und Softwareentwicklung in Kaufbeuren",
+      },
+    },
+  },
+
+  seo: {
+    breadcrumb: "SEO Kaufbeuren",
+    mailSubject: "Anfrage SEO",
+    hero: {
+      overline: "SEO",
+      title: "SEO in Kaufbeuren: bei Google gefunden werden",
+      lead: "Wer in Kaufbeuren einen Handwerker, ein Café oder eine Fahrschule sucht, schaut zuerst bei Google. Ich sorge dafür, dass Ihr Betrieb dort auftaucht: mit einer technisch sauberen Website, Texten, die zu den Suchbegriffen Ihrer Kunden passen, und einem gepflegten Google-Unternehmensprofil. Platz 1 verspreche ich nicht, dafür eine ehrliche Einschätzung, was bei Ihnen machbar ist.",
+      chips: [
+        "Technische SEO",
+        "Lokale Suche",
+        "Google-Unternehmensprofil",
+        "Mehr Google-Bewertungen",
+      ],
+      primaryCta: "SEO-Check anfragen",
+      secondaryCta: "Projekte ansehen",
+    },
+    why: {
+      title: "Warum lokale Sichtbarkeit zählt",
+      subtitle:
+        "Bei Suchen aus der Region entscheidet sich auf der ersten Ergebnisseite, wer angerufen wird.",
+      items: [
+        {
+          Icon: PlaceRoundedIcon,
+          title: "Die Karte steht oben",
+          text: "Bei Suchen wie \"Friseur Kaufbeuren\" zeigt Google zuerst eine Karte mit wenigen Betrieben. Wer dort auftaucht, wird oft als Erstes angerufen. Dafür zählen ein vollständiges Unternehmensprofil und echte Bewertungen.",
+        },
+        {
+          Icon: SearchRoundedIcon,
+          title: "Die richtigen Begriffe",
+          text: "Kunden suchen selten nach Ihrem Firmennamen, sondern nach dem, was sie brauchen. Stehen diese Begriffe nicht auf Ihrer Website, kann Google Sie dafür kaum anzeigen.",
+        },
+        {
+          Icon: SpeedRoundedIcon,
+          title: "Technik als Grundlage",
+          text: "Langsame Seiten, fehlende Titel oder Unterseiten, die Google gar nicht kennt, kosten Sichtbarkeit, bevor es um Inhalte überhaupt geht.",
+        },
+      ],
+    },
+    offer: {
+      title: "Was ich für Ihre Sichtbarkeit umsetze",
+      subtitle: "Je nach Ausgangslage einzelne Bausteine oder alles zusammen.",
+      items: [
+        {
+          Icon: QueryStatsRoundedIcon,
+          title: "SEO-Check mit echten Daten",
+          text: "Mit Ihrer Google Search Console sehe ich, welche Seiten bei Google sind, wo Fehler auftreten und wofür Sie heute schon gefunden werden.",
+        },
+        {
+          Icon: TitleRoundedIcon,
+          title: "Seitentitel und Beschreibungen",
+          text: "Titel, Überschriften und Beschreibungen, die zu den Suchbegriffen Ihrer Kunden passen und in den Ergebnissen zum Klicken einladen.",
+        },
+        {
+          Icon: ArticleRoundedIcon,
+          title: "Texte für Leistungsseiten",
+          text: "Jede wichtige Leistung bekommt eine eigene Seite mit Bezug zu Ihrer Region, statt alles auf der Startseite zu sammeln.",
+        },
+        {
+          Icon: DevicesRoundedIcon,
+          title: "Ladezeit und Handy-Ansicht",
+          text: "Bilder, Code und Hosting so einrichten, dass Ihre Seite auch unterwegs am Smartphone schnell lädt.",
+        },
+        {
+          Icon: DataObjectRoundedIcon,
+          title: "Strukturierte Daten",
+          text: "Angaben zu Ihrem Betrieb, Ihren Leistungen und Ihrem Einzugsgebiet in einer Form, die Suchmaschinen direkt auslesen können.",
+        },
+        {
+          Icon: StorefrontRoundedIcon,
+          title: "Google-Unternehmensprofil",
+          text: "Profil anlegen oder überarbeiten: Kategorie, Leistungen, Öffnungszeiten, Fotos und Einzugsgebiet.",
+        },
+        {
+          Icon: NfcRoundedIcon,
+          title: "NFC-Bewertungsaufsteller",
+          text: "Ein Aufsteller für Theke oder Tisch: Kunden halten ihr Handy daran und landen direkt bei Ihrem Google-Bewertungsformular.",
+        },
+        {
+          Icon: UpdateRoundedIcon,
+          title: "Auswertung nach einigen Wochen",
+          text: "Wir schauen gemeinsam in die Zahlen: Was hat sich bewegt, was nicht, und was als Nächstes dran ist.",
+        },
+      ],
+    },
+    process: {
+      title: "So läuft die Zusammenarbeit",
+      subtitle: "Erst die Daten, dann die Änderungen, die am meisten bringen.",
+      steps: [
+        {
+          title: "Bestandsaufnahme",
+          text: "Sie geben mir Zugriff auf die Search Console, oder wir richten sie gemeinsam ein. Ich sehe mir an, wofür Sie heute gefunden werden.",
+        },
+        {
+          title: "Plan",
+          text: "Sie bekommen eine kurze Liste mit den Änderungen, die am meisten bringen, sortiert nach Aufwand.",
+        },
+        {
+          title: "Umsetzung",
+          text: "Ich setze die Änderungen um, auf Ihrer bestehenden Website oder bei einem Neuaufbau.",
+        },
+        {
+          title: "Unternehmensprofil",
+          text: "Profil, Kategorien und der Weg zu neuen Bewertungen werden eingerichtet.",
+        },
+        {
+          title: "Kontrolle",
+          text: "Nach vier bis sechs Wochen prüfen wir, was sich in den Zahlen getan hat.",
+        },
+      ],
+    },
+    local: {
+      title: "Kaufbeuren & Allgäu",
+      paragraphs: [
+        "Bei lokaler SEO geht es darum, bei Suchen aus Ihrer Umgebung aufzutauchen: in Kaufbeuren, Marktoberdorf, Buchloe oder im ganzen Ostallgäu. Ich arbeite selbst von Kaufbeuren aus und betreue Betriebe aus der Region.",
+        "Ein erster Kontakt per E-Mail genügt. Auf Wunsch stimmen wir uns auch persönlich ab.",
+      ],
+      cardTitle: "Direkter Draht",
+      cardPoints: [
+        "Ein Ansprechpartner für Website und SEO",
+        "Keine Versprechen zu Platz 1",
+        "Region Kaufbeuren und Allgäu",
+      ],
+    },
+    references: {
+      title: "Referenz aus Kaufbeuren",
+      text: "Ein Beispiel aus der Region ist die Webseite für den Snack Point in Kaufbeuren, einen Kiosk mit Hermes PaketShop und Lotto-Annahme. Leistungen, Öffnungszeiten, Anfahrt und Kontakt stehen dort so, dass Kunden aus der Umgebung sie schnell finden.",
+      link: "Alle Projekte ansehen",
+      linkTo: "/projekte",
+      showApps: false,
+      showClients: true,
+    },
+    faq: {
+      title: "Häufige Fragen zu SEO",
+      items: FAQ["/seo-kaufbeuren"],
+    },
+    cta: {
+      title: "Lassen Sie uns schauen, wo Sie stehen",
+      text: "Schreiben Sie mir kurz, um welchen Betrieb es geht und wofür Sie bei Google gefunden werden möchten. Ich melde mich zeitnah mit einer ersten Einschätzung.",
+      cross: {
+        text: "Sie brauchen zuerst eine neue Website?",
+        to: "/webseiten-kaufbeuren",
+        label: "Zu Webdesign in Kaufbeuren",
       },
     },
   },

@@ -18,7 +18,7 @@
   "hero": {
     "headlinePre": "Moderne",
     "headlineHighlight": "Software",
-    "headlinePost": "für Unternehmen",
+    "headlinePost": "für Unternehmen in Kaufbeuren",
     "subtitle": "Als Einzelunternehmen entwickle ich Webseiten, Apps, Software und KI-Automatisierungen für Unternehmen und Selbstständige in Kaufbeuren und im Allgäu.",
     "ctaPrimary": "Projekt anfragen",
     "ctaSecondary": "Projekte ansehen",
@@ -67,6 +67,7 @@
     "webLink": "Website erstellen lassen",
     "appLink": "App entwickeln lassen",
     "aiLink": "KI-Automatisierung umsetzen",
+    "seoLink": "SEO in Kaufbeuren",
     "projectsLink": "Projekte im Detail",
     "instagramAria": "Bayar Solutions auf Instagram",
     "phoneAria": "Bayar Solutions anrufen"
@@ -107,7 +108,7 @@
     "web": {
       "title": "Geschäfts-Websites",
       "description": "Websites, die Ihre Kunden finden und konvertieren. Schnell, sicher und benutzerfreundlich.",
-      "linkLabel": "Webseiten für Unternehmen in Kaufbeuren"
+      "linkLabel": "Webdesign in Kaufbeuren"
     },
     "apps": {
       "title": "Geschäftsapps",

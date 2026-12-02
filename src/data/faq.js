@@ -38,6 +38,39 @@ export const FAQ = {
       a: "Ja. Wiederkehrende Abläufe rund um Ihre Website (etwa automatische Antworten auf Anfragen oder die Weiterverarbeitung von Formulardaten) lassen sich mit individuellen Automatisierungen ergänzen. Mehr dazu finden Sie unter",
       link: { to: "/ki-automatisierung", label: "KI-Automatisierung für Unternehmen" },
     },
+    {
+      q: "Sorgen Sie auch dafür, dass die Website bei Google gefunden wird?",
+      a: "Jede Website bekommt eine technische SEO-Basis mit sauberen Seitentiteln, Sitemap und strukturierten Daten. Wenn Sie darüber hinaus gezielt für Suchbegriffe aus Ihrer Region sichtbar werden möchten, finden Sie mehr dazu unter",
+      link: { to: "/seo-kaufbeuren", label: "SEO in Kaufbeuren" },
+    },
+  ],
+
+  "/seo-kaufbeuren": [
+    {
+      q: "Wie lange dauert es, bis SEO wirkt?",
+      a: "Technische Fehler zu beheben wirkt oft innerhalb weniger Wochen, sobald Google die Seiten neu abruft. Bessere Positionen für umkämpfte Begriffe brauchen eher Monate. Eine feste Zusage dazu kann niemand seriös geben.",
+    },
+    {
+      q: "Was kostet SEO?",
+      a: "Das hängt davon ab, wie viel zu tun ist. Ein einmaliger Check mit Umsetzung ist etwas anderes als eine laufende Betreuung. Nach einem kurzen Blick in Ihre Daten erhalten Sie ein nachvollziehbares Angebot.",
+    },
+    {
+      q: "Brauche ich dafür eine neue Website?",
+      a: "Nicht unbedingt. Viele Verbesserungen lassen sich auf einer bestehenden Seite umsetzen. Wenn die Technik zu alt ist, sage ich Ihnen das offen. Mehr zum Neuaufbau finden Sie unter",
+      link: { to: "/webseiten-kaufbeuren", label: "Webdesign in Kaufbeuren" },
+    },
+    {
+      q: "Was ist das Google-Unternehmensprofil?",
+      a: "Das ist der kostenlose Eintrag Ihres Betriebs, der bei Google Maps und in der Karte über den Suchergebnissen erscheint. Für Suchen wie \"Friseur Kaufbeuren\" ist er besonders wichtig, weil Google dort zuerst die Karte zeigt.",
+    },
+    {
+      q: "Wie funktionieren die NFC-Bewertungsaufsteller?",
+      a: "Der Aufsteller steht an der Kasse oder auf dem Tisch. Kunden halten ihr Smartphone daran und landen direkt auf der Seite, auf der sie Ihren Betrieb bei Google bewerten können. So schreibt man nach einem guten Besuch eher eine Bewertung, weil der Umweg über die Suche wegfällt.",
+    },
+    {
+      q: "Können Sie Platz 1 bei Google garantieren?",
+      a: "Nein. Google entscheidet selbst über die Reihenfolge, und wer Ihnen Platz 1 verspricht, sollte Sie eher misstrauisch machen. Ich verbessere die Voraussetzungen und zeige Ihnen anhand Ihrer Search-Console-Daten, was sich tut.",
+    },
   ],
 
   "/app-entwicklung-kaufbeuren": [

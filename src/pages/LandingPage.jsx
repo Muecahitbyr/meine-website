@@ -27,6 +27,7 @@ import GlowCard from "../components/GlowCard.jsx";
 import MagneticButton from "../components/MagneticButton.jsx";
 import Apps from "../components/Apps.jsx";
 import { iosApps } from "../data/projects.js";
+import { clientProjects } from "../data/clientProjects.js";
 import { LANDING_PAGES, CONTACT_EMAIL } from "../data/landingPages.js";
 
 const EASE = [0.25, 0.46, 0.45, 0.94];
@@ -216,7 +217,7 @@ export function LandingHero({ hero, breadcrumb, skipEntranceAnimation = false })
                 variant="outlined"
                 size="large"
                 component={RouterLink}
-                to="/#apps"
+                to={hero.secondaryTo ?? "/#apps"}
                 sx={{
                   borderRadius: 9999,
                   px: 3,
@@ -520,7 +521,76 @@ function LocalBlock({ local }) {
 
 /* ── References ────────────────────────────────────────────────────── */
 
-// Compact teaser of the real portfolio apps (no client websites exist to show)
+// Real client websites (src/data/clientProjects.js), shown on pages where a
+// local reference matters more than the own-app portfolio (web, SEO).
+function ClientReferenceCards() {
+  return (
+    <Box
+      sx={{
+        display: "grid",
+        gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1fr) minmax(0, 1fr)" },
+        gap: { xs: 2, md: 3 },
+      }}
+    >
+      {clientProjects.map((project) => (
+        <Reveal key={project.id}>
+          <Paper
+            sx={(th) => ({
+              display: "flex",
+              flexDirection: "column",
+              height: "100%",
+              overflow: "hidden",
+              borderRadius: "12px",
+              border: `1px solid ${th.palette.divider}`,
+              boxShadow: "0 2px 8px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04)",
+            })}
+          >
+            <Box
+              component="img"
+              src={project.screenshots[0]}
+              alt={`Screenshot der Webseite ${project.title}`}
+              loading="lazy"
+              width={800}
+              height={500}
+              sx={{
+                width: "100%",
+                height: "auto",
+                aspectRatio: project.aspectRatio,
+                objectFit: "cover",
+                objectPosition: "top",
+                display: "block",
+                borderBottom: "1px solid rgba(0,0,0,0.08)",
+              }}
+            />
+            <Box sx={{ p: { xs: 2.5, md: 3 } }}>
+              <Typography variant="h3" sx={{ fontSize: 18 }}>
+                {project.title}
+              </Typography>
+              <Typography
+                color="text.secondary"
+                sx={{ mt: 0.75, fontSize: 14, lineHeight: 1.6 }}
+              >
+                {project.description}
+              </Typography>
+              <Typography
+                component="a"
+                href={project.link}
+                target="_blank"
+                rel="noopener"
+                sx={{ ...inlineLinkSx, display: "inline-block", mt: 1.5, fontSize: 14 }}
+              >
+                Webseite ansehen
+              </Typography>
+            </Box>
+          </Paper>
+        </Reveal>
+      ))}
+    </Box>
+  );
+}
+
+// Compact teaser: either the real client websites (references.showClients)
+// or the own iOS apps from the portfolio.
 function ReferenceTeaser({ references }) {
   const { t } = useTranslation("common");
 
@@ -533,6 +603,9 @@ function ReferenceTeaser({ references }) {
         {references.text}
       </Typography>
 
+      {references.showClients ? (
+        <ClientReferenceCards />
+      ) : (
       <Box
         sx={{
           display: "grid",
@@ -608,12 +681,13 @@ function ReferenceTeaser({ references }) {
           );
         })}
       </Box>
+      )}
 
       <Box>
         <Button
           variant="outlined"
           component={RouterLink}
-          to="/#apps"
+          to={references.linkTo ?? "/#apps"}
           endIcon={<ArrowForwardIcon />}
           sx={{
             borderRadius: 9999,

@@ -25,7 +25,11 @@ const HERO = {
   lead: "Sieben eigenständig entwickelte Anwendungen zeigen, wie ich von der ersten Idee bis zur fertigen Software arbeite, als Eigenentwicklungen, nicht als Kundenaufträge. Drei native iOS-Apps und drei browserbasierte Webanwendungen mit echter Live-Demo, dazu ein weiteres Projekt in Entwicklung.",
   chips: ["SwiftUI", "React", "TypeScript", "Firebase", "Three.js"],
   primaryCta: "Projekt anfragen",
-  secondaryCta: "Zum Kontakt",
+  // Was "Zum Kontakt", but the shared LandingHero sends its secondary
+  // button to /#apps, so label and target didn't match (and the primary
+  // button already goes to the contact form).
+  secondaryCta: "Website erstellen lassen",
+  secondaryTo: "/webseiten-kaufbeuren",
 };
 
 // Content grounded in what the apps' own interfaces visibly show (real,

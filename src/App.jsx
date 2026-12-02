@@ -276,6 +276,19 @@ export default function App({ resolvedComponents = NO_RESOLVED_COMPONENTS }) {
           />
 
           <Route
+            path="/seo-kaufbeuren"
+            element={
+              <RouteSlot
+                resolved={resolvedComponents.LandingPage}
+                lazy={LazyLandingPage}
+                instanceKey="seo"
+                pageKey="seo"
+                skipEntranceAnimation={isFirstRender}
+              />
+            }
+          />
+
+          <Route
             path="/projekte"
             element={
               <RouteSlot
