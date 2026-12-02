@@ -153,6 +153,8 @@ export default function Hero({ skipEntranceAnimation = false }) {
           muted
           loop
           playsInline
+          aria-hidden="true"
+          tabIndex={-1}
           src="/videos/coding.mp4"
           style={{
             position: "absolute",
@@ -272,34 +274,12 @@ export default function Hero({ skipEntranceAnimation = false }) {
           {/* ── Left column — recedes on scroll for hero-exit depth ───── */}
           <motion.div style={{ y: rm ? 0 : contentY, opacity: rm ? 1 : contentOpacity }}>
           <Box>
-            {/* Logo: entrance then perpetual float */}
-            <motion.div {...fadeUp(0)}>
-              <motion.div
-                animate={skipDecorativeLoops ? {} : { y: [0, -6, 0] }}
-                transition={{
-                  duration: 4,
-                  ease: "easeInOut",
-                  repeat: Infinity,
-                  repeatType: "loop",
-                  delay: 0.8,
-                }}
-                style={{ display: "inline-block" }}
-              >
-                <Box
-                  component="img"
-                  src="/BayerSolutionsLogo.webp"
-                  alt="BAYAR-SOLUTIONS"
-                  sx={{
-                    height: { xs: 34, md: 42 },
-                    width: "auto",
-                    objectFit: "contain",
-                    display: "block",
-                    mb: 3,
-                    filter: "brightness(0) invert(1)",
-                  }}
-                />
-              </motion.div>
-            </motion.div>
+            {/* The small inverted logo that used to sit here was removed
+                (2026-12): BayerSolutionsLogo.webp has an opaque white
+                background, so brightness(0) invert(1) rendered it as a plain
+                white square. It also had no intrinsic size, so the whole hero
+                jumped ~40px once it loaded (PageSpeed: CLS 0.234 on mobile).
+                The header already shows the logo. */}
 
             {/* Headline — word-by-word stagger */}
             <Typography
@@ -474,6 +454,9 @@ export default function Hero({ skipEntranceAnimation = false }) {
                   src="/BayerSolutionsLogo.webp"
                   alt="BAYAR-SOLUTIONS"
                   sx={{
+                    // Square logo: reserve its box before the file loads,
+                    // otherwise the hero re-centres once it arrives (CLS).
+                    aspectRatio: "1 / 1",
                     width: { xs: "70%", md: "85%" },
                     maxWidth: 360,
                     height: "auto",

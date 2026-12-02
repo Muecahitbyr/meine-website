@@ -1,0 +1,28 @@
+# Cloudflare Workers Static Assets: response headers for files served from
+# dist/ (see wrangler.jsonc "assets"). /office is answered by worker/index.js
+# and is not affected by this file.
+
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# Vite puts a content hash into every file name under /assets, so these can
+# be cached for a year without ever serving a stale version.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fixed file names: cache for a week, so a replaced screenshot or video
+# shows up within days at the latest.
+/screenshots/*
+  Cache-Control: public, max-age=604800
+/videos/*
+  Cache-Control: public, max-age=604800
+/websites/*
+  Cache-Control: public, max-age=604800
+/BayerSolutionsLogo.webp
+  Cache-Control: public, max-age=604800

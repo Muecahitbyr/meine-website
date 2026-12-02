@@ -108,7 +108,7 @@ export default function Header() {
                 component="img"
                 src="/BayerSolutionsLogo.webp"
                 alt="BAYAR-SOLUTIONS"
-                sx={{ height: { xs: 60, md: 78 }, width: "auto", objectFit: "contain" }}
+                sx={{ height: { xs: 60, md: 78 }, width: "auto", aspectRatio: "1 / 1", objectFit: "contain" }}
               />
             </Box>
 

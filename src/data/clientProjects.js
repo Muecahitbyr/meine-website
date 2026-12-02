@@ -20,4 +20,20 @@ export const clientProjects = [
     websitePreview: true,
     screenshots: ["/screenshots/SnackPoint/SnackPoint1.webp"],
   },
+  {
+    id: "cmd",
+    title: "CMD Industrielle Reinigung",
+    // Facts from the live site and its repo (Muecahitbyr/cmd): services,
+    // gallery, BookingModal (Terminanfrage), shop/ (product catalogue with
+    // InquiryForm, no checkout), location Landsberg am Lech, service area
+    // Augsburg / Landsberg / Kaufbeuren per its meta description.
+    description:
+      "Website für eine Gebäudereinigung aus Landsberg am Lech, im Einsatz auch in Augsburg und Kaufbeuren: Leistungen, Galerie, Online-Terminanfrage und ein Katalog für Reinigungsprodukte mit Anfrageformular.",
+    badge: "Kundenprojekt",
+    link: "https://cmd-industriell.de",
+    icon: "/websites/cmd-logo.webp",
+    aspectRatio: "8 / 5",
+    websitePreview: true,
+    screenshots: ["/screenshots/CMD/CMD1.webp"],
+  },
 ];

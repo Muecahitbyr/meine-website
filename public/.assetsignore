@@ -1,0 +1,4 @@
+# Files in dist/ that wrangler must never upload as public assets
+# (a macOS .DS_Store was published once, 2026-12-02).
+.DS_Store
+**/.DS_Store

@@ -221,8 +221,8 @@ export const LANDING_PAGES = {
       ],
     },
     references: {
-      title: "Referenz aus Kaufbeuren",
-      text: "Für den Snack Point in Kaufbeuren, einen Kiosk mit Hermes PaketShop und Lotto-Annahme, habe ich die Webseite snackpointkf.de gebaut. Kunden finden dort die Leistungen, die Öffnungszeiten, den Weg zum Laden und die Kontaktdaten. Dazu gibt es eine Wunschliste, über die Kunden Produkte vorschlagen können.",
+      title: "Referenzen aus der Region",
+      text: "Für den Snack Point in Kaufbeuren, einen Kiosk mit Hermes PaketShop und Lotto-Annahme, habe ich die Webseite snackpointkf.de gebaut, mit Öffnungszeiten, Anfahrt und einer Wunschliste für Produkte. Für CMD Industrielle Reinigung, eine Gebäudereinigung aus Landsberg am Lech mit Einsätzen bis Kaufbeuren, entstand cmd-industriell.de mit Online-Terminanfrage und Produktkatalog.",
       link: "Alle Projekte ansehen",
       linkTo: "/projekte",
       showApps: false,
@@ -674,8 +674,8 @@ export const LANDING_PAGES = {
       ],
     },
     references: {
-      title: "Referenz aus Kaufbeuren",
-      text: "Ein Beispiel aus der Region ist die Webseite für den Snack Point in Kaufbeuren, einen Kiosk mit Hermes PaketShop und Lotto-Annahme. Leistungen, Öffnungszeiten, Anfahrt und Kontakt stehen dort so, dass Kunden aus der Umgebung sie schnell finden.",
+      title: "Referenzen aus der Region",
+      text: "Zwei Beispiele aus der Region: die Webseite für den Snack Point in Kaufbeuren, einen Kiosk mit Hermes PaketShop und Lotto-Annahme, und die Webseite für CMD Industrielle Reinigung aus Landsberg am Lech. Leistungen, Einzugsgebiet und Kontakt stehen dort so, dass Kunden aus der Umgebung sie schnell finden.",
       link: "Alle Projekte ansehen",
       linkTo: "/projekte",
       showApps: false,
