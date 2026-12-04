@@ -22,7 +22,6 @@ export default function Contact() {
   const { t } = useTranslation("common");
   const [copied, setCopied] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
-  const [requestFormOpen, setRequestFormOpen] = useState(false);
 
   const copyEmail = async () => {
     try {
@@ -45,8 +44,17 @@ export default function Contact() {
   };
 
   return (
-    <Box sx={{ display: "grid", justifyItems: "center" }}>
-      <Box sx={{ width: "100%", maxWidth: 640 }}>
+    <Box
+      sx={{
+        display: "grid",
+        gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
+        gap: { xs: 3, md: 3 },
+        maxWidth: 960,
+        mx: "auto",
+        alignItems: "start",
+      }}
+    >
+      <Box sx={{ width: "100%" }}>
         <Reveal>
           <GlowCard
             accentColor="#1DB8AA"
@@ -89,21 +97,6 @@ export default function Contact() {
 
               {/* CTA buttons wrapped in MagneticButton */}
               <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ mt: 2.5 }}>
-                <MagneticButton strength={0.3}>
-                  <Button
-                    variant="contained"
-                    onClick={() => setRequestFormOpen(true)}
-                    startIcon={<EmailRoundedIcon />}
-                    sx={{
-                      fontWeight: 700,
-                      borderRadius: 9999,
-                      color: "primary.contrastText",
-                    }}
-                  >
-                    {t("contact.card.sendEmail")}
-                  </Button>
-                </MagneticButton>
-
                 <MagneticButton strength={0.3}>
                   <Button
                     variant="outlined"
@@ -255,7 +248,11 @@ export default function Contact() {
         </Reveal>
       </Box>
 
-      <RequestForm open={requestFormOpen} onClose={() => setRequestFormOpen(false)} />
+      <Box sx={{ width: "100%" }}>
+        <Reveal delay={80}>
+          <RequestForm />
+        </Reveal>
+      </Box>
     </Box>
   );
 }

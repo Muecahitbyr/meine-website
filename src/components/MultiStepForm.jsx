@@ -38,6 +38,12 @@ function TileButton({ label, Icon, selected, onClick }) {
         p: 2,
         minHeight: 60,
         width: "100%",
+        // Grid/flex items default to min-width: auto, i.e. they refuse to
+        // shrink below their content's unwrapped width — without this, a
+        // long label (e.g. "KI und Automatisierung") forces its whole grid
+        // column wider than the viewport instead of wrapping, pushing the
+        // tile off-screen on narrow phones.
+        minWidth: 0,
         borderRadius: "12px",
         textAlign: "left",
         border: `1px solid ${selected ? t.palette.primary.main : t.palette.divider}`,
@@ -63,7 +69,7 @@ function TileButton({ label, Icon, selected, onClick }) {
           <Icon sx={{ fontSize: 24 }} />
         </Box>
       )}
-      <Typography sx={{ fontWeight: 600, fontSize: 15.5, lineHeight: 1.35, flex: 1 }}>
+      <Typography sx={{ fontWeight: 600, fontSize: 15.5, lineHeight: 1.35, flex: 1, minWidth: 0 }}>
         {label}
       </Typography>
       {selected && (
