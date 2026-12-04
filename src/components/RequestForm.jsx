@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Dialog, DialogContent, Box, Typography, IconButton, useMediaQuery } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
@@ -34,12 +34,28 @@ async function submitRequest(payload) {
 
 /**
  * Bayar-Solutions-specific instance of the generic MultiStepForm — wires up
- * the question config, the /api/kontakt submit call and Zaraz step
- * tracking, and hosts it in a mobile-first Dialog. Opened from Contact.jsx.
+ * the question config, the /api/kontakt submit call and GTM step tracking,
+ * and hosts it in a mobile-first Dialog. Opened from Contact.jsx.
  */
 export default function RequestForm({ open, onClose }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down("sm"));
+
+  // MUI's Dialog scroll-lock only sets `overflow: hidden` on <body>, but
+  // globals.css pins body to `height: 100%`, which makes <html> — not body —
+  // the element that actually scrolls on this page. Without this, the page
+  // behind the dialog keeps scrolling. Restores whatever inline value (if
+  // any) was there before, not just "".
+  useEffect(() => {
+    if (!open) return undefined;
+    const html = document.documentElement;
+    const previousOverflow = html.style.overflow;
+    html.style.overflow = "hidden";
+    return () => {
+      html.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
   // Bumped every time the dialog opens so MultiStepForm remounts with a
   // clean slate instead of resuming a previous attempt's half-filled state.
   const [instanceKey, setInstanceKey] = useState(0);

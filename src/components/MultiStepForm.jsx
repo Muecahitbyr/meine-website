@@ -394,8 +394,13 @@ export default function MultiStepForm({
               aria-hidden="true"
               sx={{
                 position: "absolute",
-                width: 1,
-                height: 1,
+                // Literal pixel strings, not bare numbers — MUI's sx sizing
+                // transform turns a bare 0–1 number into a *percentage*
+                // (width: 1 → "100%"), which blew this box up to fill its
+                // positioned ancestor and forced an unwanted scrollbar on
+                // the whole dialog.
+                width: "1px",
+                height: "1px",
                 overflow: "hidden",
                 clip: "rect(0,0,0,0)",
                 whiteSpace: "nowrap",
