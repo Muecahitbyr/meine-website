@@ -34,23 +34,24 @@ function TileButton({ label, Icon, selected, onClick }) {
       sx={(t) => ({
         display: "flex",
         alignItems: "center",
-        gap: 1.25,
-        p: 1.5,
-        minHeight: 44,
+        gap: 1.5,
+        p: 2,
+        minHeight: 60,
         width: "100%",
-        borderRadius: "10px",
+        borderRadius: "12px",
         textAlign: "left",
         border: `1px solid ${selected ? t.palette.primary.main : t.palette.divider}`,
         backgroundColor: selected ? alpha(t.palette.primary.main, 0.08) : t.palette.background.paper,
-        transition: "border-color 150ms ease, background-color 150ms ease, transform 80ms ease",
+        boxShadow: selected ? "none" : "0 1px 3px rgba(0,0,0,0.04)",
+        transition: "border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease, transform 80ms ease",
         "&:active": { transform: "scale(0.97)" },
       })}
     >
       {Icon && (
         <Box
           sx={(t) => ({
-            width: 36,
-            height: 36,
+            width: 44,
+            height: 44,
             flexShrink: 0,
             borderRadius: "10px",
             display: "grid",
@@ -59,14 +60,14 @@ function TileButton({ label, Icon, selected, onClick }) {
             color: "primary.textAccessible",
           })}
         >
-          <Icon sx={{ fontSize: 19 }} />
+          <Icon sx={{ fontSize: 24 }} />
         </Box>
       )}
-      <Typography sx={{ fontWeight: 600, fontSize: 14, lineHeight: 1.35, flex: 1 }}>
+      <Typography sx={{ fontWeight: 600, fontSize: 15.5, lineHeight: 1.35, flex: 1 }}>
         {label}
       </Typography>
       {selected && (
-        <CheckRoundedIcon sx={{ fontSize: 18, color: "primary.textAccessible", flexShrink: 0 }} />
+        <CheckRoundedIcon sx={{ fontSize: 20, color: "primary.textAccessible", flexShrink: 0 }} />
       )}
     </ButtonBase>
   );
@@ -79,7 +80,7 @@ function StepShell({ heading, headingRef, children }) {
         ref={headingRef}
         tabIndex={-1}
         component="h3"
-        sx={{ fontSize: 18, fontWeight: 700, mb: 2, outline: "none" }}
+        sx={{ fontSize: 21, fontWeight: 700, mb: 2.5, outline: "none" }}
       >
         {heading}
       </Typography>
@@ -271,7 +272,7 @@ export default function MultiStepForm({
 
       return (
         <StepShell heading={step.question} headingRef={headingRef}>
-          <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1.25 }}>
+          <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1.5 }}>
             {step.options.map((option) => (
               <TileButton
                 key={option.value}
@@ -290,13 +291,12 @@ export default function MultiStepForm({
           {followUp && (
             <TextField
               fullWidth
-              size="small"
               type={followUp.type || "text"}
               label={followUp.label}
               placeholder={followUp.placeholder}
               value={fieldValues[followUp.id] || ""}
               onChange={(e) => setField(followUp.id, e.target.value)}
-              sx={{ mt: 2 }}
+              sx={{ mt: 2.5 }}
             />
           )}
 
@@ -306,7 +306,14 @@ export default function MultiStepForm({
               variant="contained"
               disabled={step.multiple && selectedValues.length === 0}
               onClick={() => goTo(Math.min(stepIndex + 1, lastIndex))}
-              sx={{ mt: 2.5, borderRadius: 9999, py: 1.25, fontWeight: 700, color: "primary.contrastText" }}
+              sx={{
+                mt: 3,
+                borderRadius: 9999,
+                py: 1.5,
+                fontSize: 15.5,
+                fontWeight: 700,
+                color: "primary.contrastText",
+              }}
             >
               Weiter
             </Button>
@@ -321,10 +328,9 @@ export default function MultiStepForm({
 
       return (
         <StepShell heading={step.question} headingRef={headingRef}>
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 2.25 }}>
             <TextField
               fullWidth
-              size="small"
               label={step.nameField.label}
               autoComplete={step.nameField.autoComplete}
               value={fieldValues[step.nameField.id] || ""}
@@ -333,24 +339,46 @@ export default function MultiStepForm({
               helperText={fieldErrors[step.nameField.id] || ""}
             />
 
-            {channelFields.map((f) => (
-              <TextField
-                key={f.id}
-                fullWidth
-                size="small"
-                type={f.type}
-                label={f.label}
-                autoComplete={f.autoComplete}
-                value={fieldValues[f.id] || ""}
-                onChange={(e) => setField(f.id, e.target.value)}
-                error={!!fieldErrors[f.id]}
-                helperText={fieldErrors[f.id] || ""}
-              />
-            ))}
+            {channelFields.map((f) =>
+              f.type === "tel" ? (
+                <TextField
+                  key={f.id}
+                  fullWidth
+                  type="tel"
+                  inputMode="tel"
+                  label={f.label}
+                  autoComplete={f.autoComplete}
+                  value={fieldValues[f.id] || ""}
+                  onChange={(e) => {
+                    // Nur Ziffern, optional ein führendes "+" für die
+                    // Landesvorwahl (z.B. "+49…") — alles andere wird beim
+                    // Tippen direkt entfernt statt erst bei der Validierung
+                    // bemängelt.
+                    const raw = e.target.value;
+                    const leadingPlus = raw.trimStart().startsWith("+") ? "+" : "";
+                    const digits = raw.replace(/[^0-9]/g, "");
+                    setField(f.id, leadingPlus + digits);
+                  }}
+                  error={!!fieldErrors[f.id]}
+                  helperText={fieldErrors[f.id] || ""}
+                />
+              ) : (
+                <TextField
+                  key={f.id}
+                  fullWidth
+                  type={f.type}
+                  label={f.label}
+                  autoComplete={f.autoComplete}
+                  value={fieldValues[f.id] || ""}
+                  onChange={(e) => setField(f.id, e.target.value)}
+                  error={!!fieldErrors[f.id]}
+                  helperText={fieldErrors[f.id] || ""}
+                />
+              ),
+            )}
 
             <TextField
               fullWidth
-              size="small"
               multiline
               minRows={2}
               label={step.note.label}
@@ -441,9 +469,9 @@ export default function MultiStepForm({
               variant="contained"
               disabled={submitting}
               onClick={() => handleSubmitDetails(step)}
-              sx={{ borderRadius: 9999, py: 1.25, fontWeight: 700, color: "primary.contrastText" }}
+              sx={{ borderRadius: 9999, py: 1.5, fontSize: 15.5, fontWeight: 700, color: "primary.contrastText" }}
             >
-              {submitting ? <CircularProgress size={18} sx={{ color: "inherit" }} /> : "Anfrage senden"}
+              {submitting ? <CircularProgress size={20} sx={{ color: "inherit" }} /> : "Anfrage senden"}
             </Button>
           </Box>
         </StepShell>
@@ -452,15 +480,15 @@ export default function MultiStepForm({
 
     // step.type === "thanks"
     return (
-      <Box sx={{ textAlign: "center", py: 1 }}>
-        <CheckCircleRoundedIcon sx={{ fontSize: 48, color: "primary.textAccessible", mb: 1.5 }} />
-        <Typography component="h3" tabIndex={-1} ref={headingRef} sx={{ fontSize: 20, fontWeight: 700, outline: "none" }}>
+      <Box sx={{ textAlign: "center", py: 1.5 }}>
+        <CheckCircleRoundedIcon sx={{ fontSize: 60, color: "primary.textAccessible", mb: 2 }} />
+        <Typography component="h3" tabIndex={-1} ref={headingRef} sx={{ fontSize: 23, fontWeight: 700, outline: "none" }}>
           {step.title}
         </Typography>
-        <Typography color="text.secondary" sx={{ mt: 1, mb: 3, fontSize: 15 }}>
+        <Typography color="text.secondary" sx={{ mt: 1.25, mb: 3.5, fontSize: 16 }}>
           {step.body}
         </Typography>
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 1.25 }}>
+        <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
           {step.actions.map((action) => {
             const Icon = ACTION_ICONS[action.kind];
             return (
@@ -475,7 +503,8 @@ export default function MultiStepForm({
                 fullWidth
                 sx={{
                   borderRadius: 9999,
-                  py: 1.25,
+                  py: 1.5,
+                  fontSize: 15.5,
                   fontWeight: 700,
                   ...(action.kind === "call"
                     ? { color: "primary.contrastText" }
@@ -499,25 +528,24 @@ export default function MultiStepForm({
   return (
     <Box>
       {step.type !== "thanks" && (
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2.5 }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, mb: 3 }}>
           {canGoBack ? (
             <IconButton
               aria-label="Zurück"
-              size="small"
               onClick={() => goTo(stepIndex - 1)}
-              sx={{ color: "text.secondary" }}
+              sx={{ color: "text.secondary", width: 40, height: 40 }}
             >
-              <ArrowBackRoundedIcon fontSize="small" />
+              <ArrowBackRoundedIcon />
             </IconButton>
           ) : (
-            <Box sx={{ width: 34 }} />
+            <Box sx={{ width: 40 }} />
           )}
           <LinearProgress
             variant="determinate"
             value={progress}
             sx={(t) => ({
               flex: 1,
-              height: 6,
+              height: 8,
               borderRadius: 999,
               backgroundColor: alpha(t.palette.primary.main, 0.12),
               "& .MuiLinearProgress-bar": { backgroundColor: "primary.main", borderRadius: 999 },

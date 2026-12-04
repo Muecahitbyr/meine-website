@@ -203,13 +203,32 @@ function buildKontaktBody(payload) {
   ];
 
   const textContent = rows.map(([label, value]) => `${label}: ${value}`).join("\n");
-  const htmlContent = `<table cellspacing="0" cellpadding="0">${rows
-    .map(
-      ([label, value]) =>
-        `<tr><td style="padding:4px 12px;font-weight:bold;">${escapeHtml(label)}</td>` +
-        `<td style="padding:4px 12px;">${escapeHtml(String(value))}</td></tr>`,
-    )
-    .join("")}</table>`;
+
+  // Ein vollstaendiges, einfaches HTML-Dokument statt einer nackten <table> -
+  // weniger "nur ein Fragment"-Eindruck fuer Spamfilter, und nebenbei auch
+  // einfach lesbarer in echten Mail-Clients.
+  const htmlContent = `<!doctype html>
+<html lang="de">
+  <head><meta charset="utf-8" /></head>
+  <body style="margin:0;padding:0;background:#F7F9F9;font-family:Arial,Helvetica,sans-serif;">
+    <div style="max-width:560px;margin:0 auto;padding:24px;">
+      <h2 style="margin:0 0 16px;color:#0C1117;">Neue Anfrage über bayar-solutions.de</h2>
+      <table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;background:#ffffff;border:1px solid #E5E7EB;border-radius:8px;overflow:hidden;">
+        ${rows
+          .map(
+            ([label, value], i) =>
+              `<tr style="background:${i % 2 === 0 ? "#ffffff" : "#F7F9F9"};">` +
+              `<td style="padding:10px 16px;font-weight:bold;color:#0C1117;white-space:nowrap;vertical-align:top;">${escapeHtml(label)}</td>` +
+              `<td style="padding:10px 16px;color:#0C1117;">${escapeHtml(String(value))}</td></tr>`,
+          )
+          .join("")}
+      </table>
+      <p style="margin:20px 0 0;color:#4B5563;font-size:13px;">
+        Automatisch versendet vom Anfrage-Formular auf bayar-solutions.de.
+      </p>
+    </div>
+  </body>
+</html>`;
 
   return { textContent, htmlContent };
 }

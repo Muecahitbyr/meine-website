@@ -49,7 +49,7 @@ export default function RequestForm({ open, onClose }) {
       open={open}
       onClose={onClose}
       fullScreen={fullScreen}
-      maxWidth="xs"
+      maxWidth="sm"
       fullWidth
       TransitionProps={{
         onExited: () => setInstanceKey((k) => k + 1),
@@ -61,19 +61,19 @@ export default function RequestForm({ open, onClose }) {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          px: 3,
-          pt: 2.5,
+          px: 3.5,
+          pt: 3,
         }}
       >
-        <Typography sx={{ fontWeight: 700, fontSize: 14, color: "text.secondary" }}>
+        <Typography sx={{ fontWeight: 700, fontSize: 15, color: "text.secondary" }}>
           Projekt anfragen
         </Typography>
-        <IconButton aria-label="Schließen" onClick={onClose} size="small">
-          <CloseRoundedIcon fontSize="small" />
+        <IconButton aria-label="Schließen" onClick={onClose}>
+          <CloseRoundedIcon />
         </IconButton>
       </Box>
 
-      <DialogContent sx={{ px: 3, pb: 3, pt: 1.5 }}>
+      <DialogContent sx={{ px: 3.5, pb: 4, pt: 2 }}>
         {open && (
           <MultiStepForm
             key={instanceKey}
