@@ -29,9 +29,12 @@
     // sie als zweite, falsch-kanonische Kopie der Startseite mit 200
     // auszuliefern.
     "not_found_handling": "404-page",
-    // Nur fuer /office (und Unterpfade) wird der Worker ueberhaupt
-    // aufgerufen - jede andere URL wird weiterhin ausschliesslich vom
-    // Asset-Handler bedient, unveraendert zum bisherigen Verhalten.
-    "run_worker_first": ["/office", "/office/*"]
+    // Nur fuer /office (und Unterpfade) sowie /api/kontakt wird der Worker
+    // ueberhaupt aufgerufen - jede andere URL wird weiterhin ausschliesslich
+    // vom Asset-Handler bedient, unveraendert zum bisherigen Verhalten.
+    // /api/kontakt nimmt die POST-Anfragen des mehrstufigen Anfrage-
+    // Formulars (Contact.jsx -> RequestForm.jsx) entgegen und verschickt sie
+    // per Brevo-API als E-Mail (siehe worker/index.js).
+    "run_worker_first": ["/office", "/office/*", "/api/kontakt"]
   }
 }

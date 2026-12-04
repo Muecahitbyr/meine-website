@@ -19,12 +19,32 @@
 // wurde - siehe Git-Historie.)
 const ORIGIN_HOST = "ops-origin.bayar-solutions.de";
 
+// Empfaenger der Anfrage-Mails aus dem mehrstufigen Formular (Contact.jsx ->
+// RequestForm.jsx). Bewusst gleich der sichtbaren Kontakt-E-Mail im Footer/
+// Impressum/Contact.jsx.
+const KONTAKT_RECIPIENT_EMAIL = "bayar-solutions@outlook.de";
+
+// Absender fuer die Brevo-API. MUSS eine bei Brevo verifizierte Domain sein
+// (Domain-Authentifizierung mit ein paar DNS-Eintraegen bei bayar-
+// solutions.de in Cloudflare - siehe Setup-Hinweise). Bewusst NICHT
+// "...@outlook.de": Brevo waere dafuer kein autorisierter Absender, Microsofts
+// SPF/DMARC wuerde die Mail dann als Faelschung werten.
+const KONTAKT_SENDER_EMAIL = "formular@bayar-solutions.de";
+const KONTAKT_SENDER_NAME = "BAYAR-SOLUTIONS Formular";
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
     if (url.pathname === "/office" || url.pathname.startsWith("/office/")) {
       return proxyToOrigin(request, url);
+    }
+
+    if (url.pathname === "/api/kontakt") {
+      if (request.method !== "POST") {
+        return new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });
+      }
+      return handleKontaktRequest(request, env);
     }
 
     // Sollte durch run_worker_first in wrangler.jsonc eigentlich nie
@@ -83,4 +103,121 @@ async function proxyToOrigin(request, url) {
   // .webSocket-Feld zurueck, das beim direkten Durchreichen automatisch an
   // den Browser des Besuchers weitergegeben wird.
   return fetch(targetUrl.toString(), init);
+}
+
+// Nimmt die POST-Anfragen des mehrstufigen Anfrage-Formulars entgegen
+// (src/components/RequestForm.jsx -> MultiStepForm.jsx) und verschickt sie
+// per Brevo-API als E-Mail. Brevo braucht dafuer env.BREVO_API_KEY (als
+// Cloudflare-Secret gesetzt, siehe .dev.vars.example fuer lokale Tests).
+async function handleKontaktRequest(request, env) {
+  let payload;
+  try {
+    payload = await request.json();
+  } catch {
+    return new Response("Invalid JSON", { status: 400 });
+  }
+
+  // Honeypot: ein echter Besucher sieht und befuellt dieses Feld nie (siehe
+  // MultiStepForm.jsx). Nicht-leer heisst praktisch sicher Bot - die Antwort
+  // sieht fuer den Bot nach Erfolg aus, es wird aber nichts verschickt.
+  if (payload.nickname) {
+    return Response.json({ ok: true });
+  }
+
+  // Zeitfalle: schneller als 3 Sekunden fuer sechs Formularschritte ist fuer
+  // einen Menschen praktisch unmoeglich - typischerweise ein Bot, der das
+  // Formular ohne echte Interaktion direkt absendet.
+  if (typeof payload.startedAt === "number" && Date.now() - payload.startedAt < 3000) {
+    return Response.json({ ok: true });
+  }
+
+  const errors = validateKontaktPayload(payload);
+  if (errors.length > 0) {
+    return Response.json({ ok: false, errors }, { status: 400 });
+  }
+
+  const emailPayload = {
+    sender: { name: KONTAKT_SENDER_NAME, email: KONTAKT_SENDER_EMAIL },
+    to: [{ email: KONTAKT_RECIPIENT_EMAIL }],
+    subject: buildKontaktSubject(payload),
+    ...buildKontaktBody(payload),
+  };
+  if (payload.contact === "email" && payload.email) {
+    emailPayload.replyTo = { email: payload.email, name: payload.name || undefined };
+  }
+
+  const brevoRes = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      "api-key": env.BREVO_API_KEY,
+    },
+    body: JSON.stringify(emailPayload),
+  });
+
+  if (!brevoRes.ok) {
+    return Response.json({ ok: false }, { status: 502 });
+  }
+
+  return Response.json({ ok: true });
+}
+
+function validateKontaktPayload(payload) {
+  const errors = [];
+  if (!Array.isArray(payload.need) || payload.need.length === 0) errors.push("need");
+  if (!payload.industry) errors.push("industry");
+  if (!payload.hasWebsite) errors.push("hasWebsite");
+  if (!payload.timeline) errors.push("timeline");
+  if (!payload.contact) errors.push("contact");
+  if (!payload.name || !String(payload.name).trim()) errors.push("name");
+  if (payload.privacy !== true) errors.push("privacy");
+
+  if (payload.contact === "email") {
+    if (!payload.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) errors.push("email");
+  } else if (payload.contact === "call" || payload.contact === "whatsapp") {
+    const digits = String(payload.phone || "").replace(/[^0-9]/g, "");
+    if (digits.length < 6) errors.push("phone");
+  }
+
+  return errors;
+}
+
+function buildKontaktSubject(payload) {
+  const parts = [...(payload.needLabels || []), payload.industryLabel].filter(Boolean);
+  return parts.length > 0 ? `Neue Anfrage: ${parts.join(", ")}` : "Neue Anfrage";
+}
+
+function buildKontaktBody(payload) {
+  const rows = [
+    ["Braucht", (payload.needLabels || []).join(", ") || "–"],
+    ["Branche", payload.industryLabel || "–"],
+    ["Webseite vorhanden", payload.hasWebsiteLabel || "–"],
+    ["Aktuelle Webseite", payload.websiteUrl || "–"],
+    ["Zeitrahmen", payload.timelineLabel || "–"],
+    ["Kontaktwunsch", payload.contactLabel || "–"],
+    ["Name", payload.name || "–"],
+    ["Telefon", payload.phone || "–"],
+    ["E-Mail", payload.email || "–"],
+    ["Notiz", payload.note || "–"],
+  ];
+
+  const textContent = rows.map(([label, value]) => `${label}: ${value}`).join("\n");
+  const htmlContent = `<table cellspacing="0" cellpadding="0">${rows
+    .map(
+      ([label, value]) =>
+        `<tr><td style="padding:4px 12px;font-weight:bold;">${escapeHtml(label)}</td>` +
+        `<td style="padding:4px 12px;">${escapeHtml(String(value))}</td></tr>`,
+    )
+    .join("")}</table>`;
+
+  return { textContent, htmlContent };
+}
+
+function escapeHtml(value) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }

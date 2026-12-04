@@ -9,6 +9,7 @@ import { Link as RouterLink } from "react-router-dom";
 import Reveal from "./Reveal.jsx";
 import GlowCard from "./GlowCard.jsx";
 import MagneticButton from "./MagneticButton.jsx";
+import RequestForm from "./RequestForm.jsx";
 import { useTranslation } from "react-i18next";
 
 const EMAIL = "bayar-solutions@outlook.de";
@@ -21,10 +22,7 @@ export default function Contact() {
   const { t } = useTranslation("common");
   const [copied, setCopied] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
-
-  const SUBJECT = t("contact.emailSubject");
-  const BODY = t("contact.emailBody");
-  const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(BODY)}`;
+  const [requestFormOpen, setRequestFormOpen] = useState(false);
 
   const copyEmail = async () => {
     try {
@@ -94,7 +92,7 @@ export default function Contact() {
                 <MagneticButton strength={0.3}>
                   <Button
                     variant="contained"
-                    href={mailto}
+                    onClick={() => setRequestFormOpen(true)}
                     startIcon={<EmailRoundedIcon />}
                     sx={{
                       fontWeight: 700,
@@ -256,6 +254,8 @@ export default function Contact() {
           </GlowCard>
         </Reveal>
       </Box>
+
+      <RequestForm open={requestFormOpen} onClose={() => setRequestFormOpen(false)} />
     </Box>
   );
 }

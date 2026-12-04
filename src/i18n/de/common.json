@@ -186,14 +186,12 @@
   },
 
   "contact": {
-    "emailSubject": "Kontakt über deine Website",
-    "emailBody": "Hallo,\n\nich interessiere mich für ein Projekt mit BAYAR-SOLUTIONS.\n\nProjektname: \nProjektidee: \nGewünschter Zeitrahmen (bis): \nBudget (optional): \nSonstiges: \n\nViele Grüße",
     "sectionTitle": "Kontakt",
     "card": {
       "title": "Schreib mir",
       "subtitle": "Schnell per E-Mail oder Telefon.",
       "body": "Für Projektanfragen, Digitalisierungsziele oder eine erste Machbarkeitsprüfung.",
-      "sendEmail": "E-Mail senden",
+      "sendEmail": "Anfrage starten",
       "call": "Anrufen",
       "toApps": "Zu den Projekten",
       "emailLabel": "E-MAIL",

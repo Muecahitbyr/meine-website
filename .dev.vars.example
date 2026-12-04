@@ -1,0 +1,5 @@
+# Kopieren nach ".dev.vars" (bleibt lokal, nicht committen) fuer
+# "npm run dev"/"wrangler dev" mit echtem /api/kontakt-Versand.
+# In Produktion stattdessen setzen mit:
+#   npx wrangler secret put BREVO_API_KEY
+BREVO_API_KEY=
