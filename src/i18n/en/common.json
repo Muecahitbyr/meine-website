@@ -1,6 +1,6 @@
 {
   "header": {
-    "brand": "BAYAR-SOLUTIONS",
+    "brand": "Bayar Solutions",
     "nav": {
       "about": "About",
       "tech": "Services",
@@ -40,7 +40,7 @@
 
   "sections": {
     "about": {
-      "title": "About BAYAR-SOLUTIONS",
+      "title": "About Bayar Solutions",
       "subtitle": "Digital business solutions — modern, efficient and market-focused."
     },
     "tech": {
@@ -169,7 +169,7 @@
 
   "contact": {
     "emailSubject": "Contact via your website",
-    "emailBody": "Hi,\n\nI'm interested in a project with BAYAR-SOLUTIONS.\n\nProject name: \nProject idea: \nDesired timeline (by): \nBudget (optional): \nOther notes: \n\nBest regards",
+    "emailBody": "Hi,\n\nI'm interested in a project with Bayar Solutions.\n\nProject name: \nProject idea: \nDesired timeline (by): \nBudget (optional): \nOther notes: \n\nBest regards",
     "sectionTitle": "Contact",
     "card": {
       "title": "Message me",

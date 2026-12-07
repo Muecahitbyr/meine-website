@@ -452,7 +452,7 @@ export default function Hero({ skipEntranceAnimation = false }) {
                 <Box
                   component="img"
                   src="/BayerSolutionsLogo.webp"
-                  alt="BAYAR-SOLUTIONS"
+                  alt="Bayar Solutions"
                   sx={{
                     // Square logo: reserve its box before the file loads,
                     // otherwise the hero re-centres once it arrives (CLS).

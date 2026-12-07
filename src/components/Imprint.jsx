@@ -6,7 +6,7 @@ export default function Imprint() {
       <Typography color="text.secondary">Angaben gemäß § 5 DDG</Typography>
 
       <Typography>
-        BAYAR-SOLUTIONS
+        Bayar Solutions
         <br />
         Inhaber: Mücahit Bayar
         <br />

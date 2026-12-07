@@ -1,6 +1,6 @@
 {
   "header": {
-    "brand": "BAYAR-SOLUTIONS",
+    "brand": "Bayar Solutions",
     "nav": {
       "about": "Hakkımızda",
       "tech": "Hizmetler",
@@ -40,7 +40,7 @@
 
   "sections": {
     "about": {
-      "title": "BAYAR-SOLUTIONS Hakkında",
+      "title": "Bayar Solutions Hakkında",
       "subtitle": "Dijital kurumsal çözümler — modern, verimli ve pazar odaklı."
     },
     "tech": {
@@ -146,7 +146,7 @@
 
   "contact": {
     "emailSubject": "Web siten üzerinden iletişim",
-    "emailBody": "Merhaba,\n\nBAYAR-SOLUTIONS ile bir proje için iletişime geçmek istiyorum.\n\nProje adı: \nProje fikri: \nİstenen zaman çizelgesi (ne zamana kadar): \nBütçe (opsiyonel): \nDiğer notlar: \n\nSaygılarımla",
+    "emailBody": "Merhaba,\n\nBayar Solutions ile bir proje için iletişime geçmek istiyorum.\n\nProje adı: \nProje fikri: \nİstenen zaman çizelgesi (ne zamana kadar): \nBütçe (opsiyonel): \nDiğer notlar: \n\nSaygılarımla",
     "sectionTitle": "İletişim",
     "card": {
       "title": "Bana yaz",

@@ -1,8 +1,8 @@
 {
   "header": {
-    "brand": "BAYAR-SOLUTIONS",
+    "brand": "Bayar Solutions",
     "nav": {
-      "about": "Über BAYAR-SOLUTIONS",
+      "about": "Über Bayar Solutions",
       "tech": "Leistungen",
       "apps": "Eigene Projekte",
       "contact": "Kontakt"
@@ -40,7 +40,7 @@
 
   "sections": {
     "about": {
-      "title": "Über BAYAR-SOLUTIONS",
+      "title": "Über Bayar Solutions",
       "subtitle": "Digitale Lösungen für Unternehmen, modern und effizient umgesetzt."
     },
     "tech": {

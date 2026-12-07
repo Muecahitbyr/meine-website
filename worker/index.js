@@ -30,7 +30,7 @@ const KONTAKT_RECIPIENT_EMAIL = "bayar-solutions@outlook.de";
 // "...@outlook.de": Brevo waere dafuer kein autorisierter Absender, Microsofts
 // SPF/DMARC wuerde die Mail dann als Faelschung werten.
 const KONTAKT_SENDER_EMAIL = "formular@bayar-solutions.de";
-const KONTAKT_SENDER_NAME = "BAYAR-SOLUTIONS Formular";
+const KONTAKT_SENDER_NAME = "Bayar Solutions Formular";
 
 export default {
   async fetch(request, env) {
