@@ -153,7 +153,17 @@ export default function Contact() {
                   >
                     {t("contact.card.emailLabel")}
                   </Typography>
-                  <Typography sx={{ fontFamily: "monospace", fontWeight: 700, fontSize: 14 }}>
+                  <Typography
+                    component="a"
+                    href={`mailto:${EMAIL}`}
+                    sx={{
+                      fontFamily: "monospace",
+                      fontWeight: 700,
+                      fontSize: 14,
+                      color: "text.primary",
+                      textDecoration: "none",
+                    }}
+                  >
                     {EMAIL}
                   </Typography>
                 </Box>

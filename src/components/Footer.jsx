@@ -2,6 +2,7 @@ import { Box, Container, Typography, Stack, IconButton } from "@mui/material";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router-dom";
+import { COOKIE_CONSENT_KEY } from "./CookieConsent.jsx";
 
 // Kept in sync with Contact.jsx, Imprint.jsx and the telephone field in
 // index.html's ProfessionalService JSON-LD.
@@ -167,6 +168,30 @@ export default function Footer() {
             }}
           >
             Impressum
+          </Typography>
+          <Typography
+            component="button"
+            type="button"
+            onClick={() => {
+              try {
+                localStorage.removeItem(COOKIE_CONSENT_KEY);
+              } catch {
+                // nothing to clear if storage isn't available
+              }
+              window.location.reload();
+            }}
+            variant="body2"
+            sx={{
+              color: "text.secondary",
+              background: "none",
+              border: "none",
+              font: "inherit",
+              cursor: "pointer",
+              p: 0,
+              "&:hover": { color: "text.primary" },
+            }}
+          >
+            Cookie-Einstellungen
           </Typography>
           <IconButton
             component="a"

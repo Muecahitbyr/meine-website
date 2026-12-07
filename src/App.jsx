@@ -7,6 +7,7 @@ import { Routes, Route, useLocation, Link as RouterLink } from "react-router-dom
 import { createAppTheme } from "./theme/createAppTheme";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
+import CookieConsent from "./components/CookieConsent.jsx";
 import Section from "./components/Sections.jsx";
 import Hero from "./components/Hero.jsx";
 import RouteSeo from "./components/RouteSeo.jsx";
@@ -336,6 +337,8 @@ export default function App({ resolvedComponents = NO_RESOLVED_COMPONENTS }) {
 
         <Footer />
       </Box>
+
+      <CookieConsent />
     </ThemeProvider>
   );
 }

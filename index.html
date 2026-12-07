@@ -1,22 +1,30 @@
 <!doctype html>
 <html lang="de" class="no-js">
   <head>
-    <!-- Google Tag Manager — site-wide, feeds the "formular_schritt" custom
-         event pushed by src/components/RequestForm.jsx's trackStep(). Kept
-         as the very first element in <head>, matching Google's own install
-         instructions for this container. -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PF7RHZGB"></script>
+    <!-- Google Tag Manager — the actual gtm.js script is only injected by
+         src/components/CookieConsent.jsx, and only after the visitor accepts
+         the cookie banner (2026-12 audit: GTM/GA4 were loading and setting
+         cookies before any consent, a § 25 TDDDG violation). This shim just
+         declares dataLayer/gtag and sets Consent Mode defaults to "denied"
+         so any dataLayer pushes before consent (e.g. CookieConsent's own
+         "consent update" call once accepted) queue correctly. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        analytics_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+      });
       gtag("js", new Date());
     </script>
 
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" />
-    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=2" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3" />
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=3" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Route-specific tags (title, description, robots, canonical, og:url/title/

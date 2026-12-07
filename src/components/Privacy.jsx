@@ -30,10 +30,11 @@ export default function Privacy() {
         Diese Datenschutzerklärung informiert Sie darüber, welche
         personenbezogenen Daten beim Besuch dieser Website verarbeitet werden.
         Personenbezogene Daten sind alle Daten, mit denen Sie persönlich
-        identifiziert werden können. Diese Website verwendet keine Cookies zu
-        Analyse- oder Marketingzwecken, keine Tracking- oder Analyse-Tools und
-        bindet keine Inhalte von Drittanbietern (z.&nbsp;B. externe Schriften,
-        Videos oder Karten) ein.
+        identifiziert werden können. Cookies und Tracking-Tools (Google Tag
+        Manager, Google Analytics) werden nur eingesetzt, wenn Sie dem beim
+        ersten Besuch eingeblendeten Cookie-Hinweis zugestimmt haben, siehe
+        Abschnitt 4. Ohne Ihre Zustimmung bindet diese Website keine Analyse-
+        oder Marketing-Dienste von Drittanbietern ein.
       </Typography>
 
       <Typography component="h2" sx={{ fontWeight: 800, m: 0, mt: 1 }}>
@@ -61,7 +62,32 @@ export default function Privacy() {
       </Typography>
 
       <Typography component="h2" sx={{ fontWeight: 800, m: 0, mt: 1 }}>
-        4. Kontaktaufnahme per E-Mail
+        4. Cookies, Google Tag Manager und Google Analytics
+      </Typography>
+      <Typography color="text.secondary">
+        Diese Website verwendet Google Tag Manager (Google Ireland Limited,
+        Gordon House, Barrow Street, Dublin 4, Irland) und darüber Google
+        Analytics (GA4), um zu erfassen, wie Besucher die Website und das
+        Anfrage-Formular nutzen (z.&nbsp;B. aufgerufene Seiten, Interaktionen
+        mit dem Anfrage-Formular, Geräte- und Browserinformationen). Diese
+        Dienste setzen Cookies und werden erst geladen, nachdem Sie dem beim
+        ersten Besuch eingeblendeten Cookie-Hinweis ausdrücklich zugestimmt
+        haben. Ohne Ihre Zustimmung werden sie nicht geladen.
+      </Typography>
+      <Typography color="text.secondary">
+        Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO,
+        § 25 Abs. 1 TDDDG). Sie können Ihre Einwilligung jederzeit mit Wirkung
+        für die Zukunft widerrufen, indem Sie unten im Footer auf „Cookie-
+        Einstellungen" klicken und die Dienste erneut ablehnen. Dabei kann es
+        zu einer Übermittlung von Daten an Google LLC in die USA kommen.
+        Google hat sich dem EU-US Data Privacy Framework unterworfen;
+        ergänzend stützt sich eine solche Übermittlung auf die
+        Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c
+        DSGVO).
+      </Typography>
+
+      <Typography component="h2" sx={{ fontWeight: 800, m: 0, mt: 1 }}>
+        5. Kontaktaufnahme per E-Mail
       </Typography>
       <Typography color="text.secondary">
         Wenn Sie uns per E-Mail kontaktieren, werden Ihre Angaben
@@ -77,7 +103,30 @@ export default function Privacy() {
       </Typography>
 
       <Typography component="h2" sx={{ fontWeight: 800, m: 0, mt: 1 }}>
-        5. SSL-/TLS-Verschlüsselung
+        6. Anfrage-Formular
+      </Typography>
+      <Typography color="text.secondary">
+        Wenn Sie das mehrstufige Anfrage-Formular auf dieser Website nutzen,
+        werden die von Ihnen eingegebenen Daten (z.&nbsp;B. Art des Projekts,
+        Branche, vorhandene Webseite, gewünschter Zeitrahmen, bevorzugter
+        Kontaktweg, Name, Telefonnummer oder E-Mail-Adresse, optionale
+        Anmerkung) zum Zweck der Bearbeitung Ihrer Anfrage verarbeitet und per
+        E-Mail an uns weitergeleitet.
+      </Typography>
+      <Typography color="text.secondary">
+        Der Versand erfolgt über den E-Mail-Dienstleister Brevo SAS, 8 rue de
+        l'Isly, 75008 Paris, Frankreich. Mit Brevo besteht ein Vertrag über
+        Auftragsverarbeitung gemäß Art. 28 DSGVO; die Verarbeitung findet
+        innerhalb der EU statt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b
+        DSGVO (Anbahnung eines Vertrags), im Übrigen Art. 6 Abs. 1 lit. f
+        DSGVO (berechtigtes Interesse an der Bearbeitung von Anfragen). Ihre
+        Daten werden gelöscht, sobald sie für die Bearbeitung nicht mehr
+        erforderlich sind und keine gesetzlichen Aufbewahrungspflichten
+        entgegenstehen.
+      </Typography>
+
+      <Typography component="h2" sx={{ fontWeight: 800, m: 0, mt: 1 }}>
+        7. SSL-/TLS-Verschlüsselung
       </Typography>
       <Typography color="text.secondary">
         Diese Website nutzt aus Sicherheitsgründen eine
@@ -86,7 +135,7 @@ export default function Privacy() {
       </Typography>
 
       <Typography component="h2" sx={{ fontWeight: 800, m: 0, mt: 1 }}>
-        6. Ihre Rechte
+        8. Ihre Rechte
       </Typography>
       <Typography color="text.secondary">
         Sie haben gegenüber uns folgende Rechte hinsichtlich der Sie
@@ -112,10 +161,10 @@ export default function Privacy() {
       </Typography>
 
       <Typography component="h2" sx={{ fontWeight: 800, m: 0, mt: 1 }}>
-        7. Aktualität dieser Datenschutzerklärung
+        9. Aktualität dieser Datenschutzerklärung
       </Typography>
       <Typography color="text.secondary">
-        Diese Datenschutzerklärung hat den Stand Juli 2026. Durch die
+        Diese Datenschutzerklärung hat den Stand Dezember 2026. Durch die
         Weiterentwicklung der Website oder geänderte gesetzliche Vorgaben kann
         es notwendig werden, sie anzupassen.
       </Typography>

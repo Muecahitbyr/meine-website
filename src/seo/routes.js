@@ -103,7 +103,9 @@ export const ROUTES = {
     // src/data/landingPages.js, so no contentFiles.
   },
   "/ratgeber/webseite-kosten-kaufbeuren": {
-    title: "Was kostet eine Webseite für einen Betrieb in Kaufbeuren? | Bayar Solutions",
+    // Title: 60 chars (was 75, over the ~60 char guideline and at risk of
+    // being truncated in search results) — 2026-12 audit.
+    title: "Webseite-Kosten für Betriebe in Kaufbeuren | Bayar Solutions",
     description:
       "Was eine Unternehmenswebsite in Kaufbeuren kostet, was den Preis beeinflusst und mit welchen laufenden Kosten Sie rechnen sollten, mit zwei Beispielen aus der Praxis.",
     // Article, not Service: this page answers a question, it doesn't sell a
@@ -120,8 +122,10 @@ export const ROUTES = {
   },
   "/projekte": {
     title: "Projekte & Eigenentwicklungen | Bayar Solutions",
+    // Description: 153 chars (was 195, over the ~160 char guideline and
+    // getting truncated in search results) — 2026-12 audit.
     description:
-      "Eigenständig entwickelte Projekte von Bayar Solutions: native iOS-Apps und browserbasierte Webanwendungen wie ein 3D-Raumplaner und eine Arbeitszeiterfassung, mit echten Funktionen und Live-Demo.",
+      "Eigene Projekte von Bayar Solutions: iOS-Apps und Webanwendungen wie ein 3D-Raumplaner und eine Arbeitszeiterfassung, mit echten Funktionen und Live-Demo.",
     // Deliberately no `service` field: this page showcases own projects, it
     // doesn't sell a bookable service, so a Service/BreadcrumbList schema
     // here would misrepresent it. The shared ProfessionalService block
