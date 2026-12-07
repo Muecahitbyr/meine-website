@@ -48,9 +48,26 @@ export default function About() {
             title={t("about.profileTitle")}
             subtitle={t("about.profileSubtitle")}
           >
-            <Typography color="text.secondary" sx={{ fontSize: 15 }}>
-              {t("about.profileBody")}
-            </Typography>
+            <Box sx={{ display: "flex", gap: 2, alignItems: "flex-start" }}>
+              <Box
+                component="img"
+                src="/pb-portrait.jpg"
+                alt="Mücahit Bayar, Gründer von Bayar Solutions"
+                width={72}
+                height={108}
+                loading="lazy"
+                sx={{
+                  width: 72,
+                  height: 108,
+                  objectFit: "cover",
+                  borderRadius: "10px",
+                  flexShrink: 0,
+                }}
+              />
+              <Typography color="text.secondary" sx={{ fontSize: 15 }}>
+                {t("about.profileBody")}
+              </Typography>
+            </Box>
           </GlassCard>
         </Reveal>
 
